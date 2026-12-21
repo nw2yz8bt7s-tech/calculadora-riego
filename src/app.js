@@ -1068,7 +1068,7 @@ function ue() {
             </div>
             <div class="drip-type" id="drip-type" hidden>
               <p class="mini-label">Tipo de caño de goteo</p>
-              <div class="choices two" id="drip-type-choices"></div>
+              <div class="choices" id="drip-type-choices"></div>
             </div>
             <div class="stakes-block">
               <label class="mini-label" for="stakes">Estacas de microaspersión</label>
