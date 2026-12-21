@@ -4585,10 +4585,12 @@
           "price": 599600.0,
           "promoPrice": 539600.0,
           "effectivePrice": 539600.0,
-          "stock": 1,
-          "available": true
+          "stock": 0,
+          "available": false
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-15-hp-trifasica-407.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-fc94c4459d9db9898917919817243924-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-2-hp-trifasica-407",
@@ -4609,7 +4611,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-2-hp-trifasica-407.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-688ed1edcc129bea0117919817622877-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-sub4-15-hp-c-tablero",
@@ -4631,7 +4635,9 @@
           "stock": 5,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-sub4-15-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/sub4-47c09e3619d147a12217574249623639-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-sub4-1-hp-c-tablero",
@@ -4653,7 +4659,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-sub4-1-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-b30f57ab20debe92fc17919819476955-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-407-15-hp-de-2-alambres",
@@ -4675,7 +4683,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-407-15-hp-de-2-alambres.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-da88fa7fd69358e1eb17919819021595-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-407-2-hp-c-tablero",
@@ -4697,7 +4707,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-407-2-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-9975a53a578781efc017919819234347-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-407-15-hp-c-tablero",
@@ -4719,7 +4731,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-407-15-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-d0153d8568812bc43017919818756011-640-0.webp"
     },
     {
       "id": "bomba-sumergible-motorarg-407-1-hp-c-tablero",
@@ -4740,7 +4754,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-motorarg-407-1-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-c5a1bd88d1ccdc298a17919818514500-640-0.webp"
     },
     {
       "id": "bomba-de-desagote-motorarg-sm-inox-100-agua-limpia",
@@ -6627,7 +6643,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-vasser-bs4-250-2-hp-2a.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-6689e56cdc2ce3b00517919820458551-640-0.webp"
     },
     {
       "id": "bomba-sumergible-vasser-bs4-150-1-5-hp-2a",
@@ -6648,7 +6666,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-vasser-bs4-150-1-5-hp-2a.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-5c0a11fc7287f21ad417919820158712-640-0.webp"
     },
     {
       "id": "bomba-sumergible-vasser-bs4-100-1-hp-2a",
@@ -6669,7 +6689,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-vasser-bs4-100-1-hp-2a.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-5dd070ff1bd53d24c317919819940012-640-0.webp"
     },
     {
       "id": "flotante-para-tanque-de-agua-automatico-vasser-15-mt-cable",
@@ -6711,7 +6733,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/bomba-sumergible-leo-1-5-hp-c-tablero.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-3ca5a55b6ea15951bb17919816715974-640-0.webp"
     },
     {
       "id": "bomba-sumergible-leo-1-5-hp-2a",
