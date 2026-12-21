@@ -108,7 +108,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/kit-rainpoint-htv157b-1-zona-bluetooth-hub-gxjn7.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/kit_htv157b_hub_blanco-3e8c7688a9ccfaa7ba17972583852088-640-0.webp"
     },
     {
       "id": "programador-de-riego-rainpoint-htv157b-1-zona-bluetooth-apto-wi-fi-con-hub-no-incluido-1541l",
@@ -152,7 +154,9 @@
           "stock": 0,
           "available": false
         }
-      ]
+      ],
+      "image": "/img/kit-rainpoint-htv210b-2-zonas-bluetooth-hub-90pcc.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01_portada_kit_htv210b-218c235d263c0d709a17962215135311-640-0.webp"
     },
     {
       "id": "kit-rainpoint-htv213frf-2-zonas-wi-fi-hub-oni35",
@@ -173,7 +177,9 @@
           "stock": 0,
           "available": false
         }
-      ]
+      ],
+      "image": "/img/kit-rainpoint-htv213frf-2-zonas-wi-fi-hub-oni35.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01_portada_kit_htv213frf-183dfac8189d2ec50117962214231978-640-0.webp"
     },
     {
       "id": "kit-rainpoint-htv113frf-1-zona-wi-fi-hub-1416k",
@@ -194,7 +200,9 @@
           "stock": 1,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/kit-rainpoint-htv113frf-1-zona-wi-fi-hub-1416k.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01_portada_kit_htv113frf-d4c5db1e66a822215017962213225356-640-0.webp"
     },
     {
       "id": "sensor-de-lluvia-rainpoint-hcs012arf",
