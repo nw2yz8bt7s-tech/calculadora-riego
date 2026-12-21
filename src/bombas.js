@@ -157,11 +157,13 @@ function cabezalesPorZona(kind, system) {
   return system === "canilla" ? 2 : 4;
 }
 
-function caudalGoteo(dripMeters, pots) {
+function caudalGoteo(dripMeters, pots, dripType, microSprayStakes) {
   let q = 0;
-  if (dripMeters > 0 && dripMeters <= 60) q += dripMeters * 0.0073;
-  else if (dripMeters > 60) q += dripMeters * 0.012;
+  const usaEurodrip = dripType === "eurodrip16mm" || (dripType !== "micro4mm" && dripMeters > 60);
+  if (dripMeters > 0 && !usaEurodrip) q += dripMeters * 0.0073;
+  else if (dripMeters > 0) q += dripMeters * 0.012;
   if (pots > 0) q += pots * 0.004;
+  if (microSprayStakes > 0) q += microSprayStakes * 0.04;
   return q;
 }
 
@@ -189,11 +191,11 @@ export function demandaHidraulica(inputs) {
       alturaM: alturaNecesaria(inputs, presionBar),
     });
   }
-  if (inputs.dripMeters > 0 || inputs.pots > 0) {
+  if (inputs.dripMeters > 0 || inputs.pots > 0 || inputs.microSprayStakes > 0) {
     puntos.push({
       tipo: "drip",
       presionBar: PRESION_BAR.drip,
-      caudalM3h: Math.max(0.2, caudalGoteo(inputs.dripMeters, inputs.pots)),
+      caudalM3h: Math.max(0.2, caudalGoteo(inputs.dripMeters, inputs.pots, inputs.dripType, inputs.microSprayStakes || 0)),
       alturaM: alturaNecesaria(inputs, PRESION_BAR.drip),
     });
   }
