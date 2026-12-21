@@ -4292,7 +4292,9 @@
           "promoPrice": 300.0,
           "effectivePrice": 300.0,
           "stock": 50,
-          "available": true
+          "available": true,
+          "image": "/img/conectores-microtubo-codo.webp",
+          "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/03-7a830e9da354c1183317919832635033-640-0.webp"
         },
         {
           "sku": "",
@@ -4304,7 +4306,9 @@
           "promoPrice": 400.0,
           "effectivePrice": 400.0,
           "stock": 35,
-          "available": true
+          "available": true,
+          "image": "/img/conectores-microtubo-tee.webp",
+          "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/02-c26700bf36d8c3bd7017919832629404-640-0.webp"
         },
         {
           "sku": "",
@@ -4328,7 +4332,9 @@
           "promoPrice": 300.0,
           "effectivePrice": 300.0,
           "stock": 50,
-          "available": true
+          "available": true,
+          "image": "/img/conectores-microtubo.webp",
+          "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-70c86faa7c7bb124be17919832620171-640-0.webp"
         },
         {
           "sku": "",
@@ -8667,7 +8673,9 @@
           "stock": 100,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/codo-aspersor-hunter-rosca-macho-3-4-espiga-1-2.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/02_009-1c4947dc86fbc4a6c517926700896424-640-0.webp"
     },
     {
       "id": "codo-aspersor-hunter-rosca-macho-1-2-espiga-1-2",
@@ -8688,7 +8696,9 @@
           "stock": 61,
           "available": true
         }
-      ]
+      ],
+      "image": "/img/codo-aspersor-hunter-rosca-macho-1-2-espiga-1-2.webp",
+      "imageSource": "https://acdn-us.mitiendanube.com/stores/001/349/173/products/02_008-29e5acb7766c3806b417926700661600-640-0.webp"
     },
     {
       "id": "boquilla-tobera-hunter-ss-530-franja-lateral-1-5-x-9-1mts",
