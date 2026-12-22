@@ -145,13 +145,13 @@ function At() {
         pots: 0,
         dripType: null,
         dripTypeManual: !1,
-        microSprayStakes: 0,
-        microSprayAngle: "360°",
+        microSprayByAngle: {},
         system: "canilla",
         bluetooth: !1,
         canillaLink: "standard",
         wifi: !1,
         water: "red-buena",
+        hasPump: !1,
         wellPhase: "mono",
         wellDepth: "hasta-15",
         rainSensor: !1,
@@ -179,23 +179,60 @@ function sugerirTipoGoteo(t) {
     return X(t) > lt ? "eurodrip16mm" : "micro4mm"
 }
 
+const ANGULOS_ESTACAS = ["90°", "180°", "360°"],
+    MAX_ESTACAS = 200;
+
+// Cantidad de estacas por ángulo. El tope es sobre el total, no por ángulo.
+// Si solo llegan microSprayStakes y microSprayAngle, van todas en ese ángulo.
+function estacasPorAngulo(t, angulo) {
+    const pedidas = t.microSprayByAngle || {
+        [angulo]: t.microSprayStakes
+    };
+    let libres = MAX_ESTACAS;
+    return Object.fromEntries(ANGULOS_ESTACAS.map(a => {
+        const n = Math.min(libres, Math.round(X(pedidas[a])));
+        return libres -= n, [a, n]
+    }))
+}
+
+function totalEstacas(porAngulo) {
+    return ANGULOS_ESTACAS.reduce((n, a) => n + (porAngulo[a] || 0), 0)
+}
+
+function angulosPedidos(porAngulo) {
+    return ANGULOS_ESTACAS.filter(a => porAngulo[a] > 0)
+}
+
+// "360°" si hay un solo ángulo; "2 de 90° y 2 de 180°" si hay varios.
+function detalleEstacas(porAngulo) {
+    const angulos = angulosPedidos(porAngulo);
+    return angulos.length === 1 ? angulos[0] : angulos.map(a => `${porAngulo[a]} de ${a}`).join(", ").replace(/, ([^,]*)$/, " y $1")
+}
+
+function llevaBomba(water) {
+    return water === "tanque" || water === "pozo"
+}
+
 function Nt(t = {}) {
     const dripMeters = Math.min(2e3, X(t.dripMeters));
     const dripType = t.dripType === "eurodrip16mm" || t.dripType === "micro4mm" ? t.dripType : sugerirTipoGoteo(dripMeters);
-    const microSprayAngle = ["90°", "180°", "360°"].includes(t.microSprayAngle) ? t.microSprayAngle : "360°";
+    const microSprayAngle = ANGULOS_ESTACAS.includes(t.microSprayAngle) ? t.microSprayAngle : "360°";
+    const microSprayByAngle = estacasPorAngulo(t, microSprayAngle);
     return {
         lawnM2: Math.min(5e3, X(t.lawnM2)),
         dripMeters,
         pots: Math.min(400, Math.round(X(t.pots))),
         dripType,
         dripTypeManual: !!t.dripTypeManual,
-        microSprayStakes: Math.min(200, Math.round(X(t.microSprayStakes))),
+        microSprayStakes: totalEstacas(microSprayByAngle),
         microSprayAngle,
+        microSprayByAngle,
         system: t.system === "multizona" ? "multizona" : "canilla",
         bluetooth: !!t.bluetooth,
         canillaLink: xt(t),
         wifi: !!t.wifi,
         water: ["red-buena", "red-poca", "tanque", "pozo"].includes(t.water) ? t.water : "red-buena",
+        hasPump: !!t.hasPump && llevaBomba(t.water),
         wellPhase: t.wellPhase === "tri" ? "tri" : "mono",
         wellDepth: ["hasta-15", "15-35", "35-60", "mas-60"].includes(t.wellDepth) ? t.wellDepth : "hasta-15",
         rainSensor: !!t.rainSensor,
@@ -530,6 +567,33 @@ function te(t) {
     return t === "red-poca" ? ["Con poca presión de red conviene que te asesoremos por WhatsApp antes de comprar. No sumamos una bomba automática en este caso."] : []
 }
 
+function agregarPresscontrol(catalogo, lineas, consult) {
+    const press = k(catalogo, p.presscontrol),
+        variante = (press == null ? void 0 : press.variants[0]) || null;
+    if (variante != null && variante.available) {
+        const extra = L(press, variante, 1, "bombeo", "El Presscontrol no tiene stock.");
+        lineas.push(...extra.lines), consult.push(...extra.consult)
+    } else consult.push(D(press, variante, 1, "El Presscontrol no tiene stock."));
+}
+
+const AVISO_POZO = "En pozo no sumamos Presscontrol automático. Si necesitás arranque automatizado, lo vemos por WhatsApp.";
+
+// El cliente ya tiene bomba: no se elige ni se cotiza ninguna. En tanque sigue yendo el Presscontrol.
+function agregarBombeoPropio(catalogo, inputs, notices, groups, consult) {
+    if (inputs.water === "pozo") {
+        notices.push(AVISO_POZO);
+        return
+    }
+    const lineas = [];
+    agregarPresscontrol(catalogo, lineas, consult);
+    groups.push({
+        id: "bombeo",
+        title: "Bombeo desde tanque o cisterna",
+        detail: "Presscontrol para la bomba que ya tenés",
+        lines: lineas
+    })
+}
+
 function agregarBombeo(catalogo, inputs, contexto, notices, groups, consult) {
     const demanda = demandaHidraulica({
         water: inputs.water,
@@ -568,14 +632,9 @@ function agregarBombeo(catalogo, inputs, contexto, notices, groups, consult) {
     const bomba = L(eleccion.product, eleccion.variant, 1, "bombeo", "La bomba recomendada no tiene stock.");
     lineas.push(...bomba.lines), consult.push(...bomba.consult);
     if (inputs.water === "tanque") {
-        const press = k(catalogo, p.presscontrol),
-            variante = (press == null ? void 0 : press.variants[0]) || null;
-        if (variante != null && variante.available) {
-            const extra = L(press, variante, 1, "bombeo", "El Presscontrol no tiene stock.");
-            lineas.push(...extra.lines), consult.push(...extra.consult)
-        } else consult.push(D(press, variante, 1, "El Presscontrol no tiene stock."));
+        agregarPresscontrol(catalogo, lineas, consult);
     } else {
-        notices.push("En pozo no sumamos Presscontrol automático. Si necesitás arranque automatizado, lo vemos por WhatsApp.");
+        notices.push(AVISO_POZO);
     }
     if (eleccion.exigente) notices.push("El jardín es exigente: si el recorrido es muy largo o el caudal real es mayor, confirmamos la bomba por WhatsApp.");
     groups.push({
@@ -698,10 +757,12 @@ function ee(t, e) {
             s.push(...H.lines), i.push(...H.consult)
         }
         if (n.microSprayStakes > 0) {
-            const h = k(t, p.estacasMicro),
-                g = Z(h, S => S.label === n.microSprayAngle),
-                b = L(h, g, n.microSprayStakes, "goteo", `Falta stock de estacas de microaspersión ${n.microSprayAngle}.`);
-            s.push(...b.lines), i.push(...b.consult);
+            const h = k(t, p.estacasMicro);
+            for (const angulo of angulosPedidos(n.microSprayByAngle)) {
+                const g = Z(h, S => S.label === angulo),
+                    b = L(h, g, n.microSprayByAngle[angulo], "goteo", `Falta stock de estacas de microaspersión ${angulo}.`);
+                s.push(...b.lines), i.push(...b.consult)
+            }
             if (n.pots <= 0) {
                 const S = Math.max(10, Math.ceil(n.microSprayStakes * 1.5)),
                     R = Math.max(1, Math.ceil(S / Ct)),
@@ -789,7 +850,8 @@ function ee(t, e) {
         lines: z
     });
     let pumpHelp = null;
-    if (n.water === "tanque" || n.water === "pozo") {
+    if (n.hasPump) agregarBombeoPropio(t, n, a, o, i);
+    else if (llevaBomba(n.water)) {
         pumpHelp = agregarBombeo(t, n, {
             lawnKind: c.kind,
             lawnHeads: c.heads,
@@ -941,7 +1003,7 @@ function re(t) {
         const u = e.dripType === "eurodrip16mm" ? "Caño de goteo Eurodrip 1/2\" 16 mm" : "Microgoteo 4 mm";
         a.push(`- Goteo: ${e.dripMeters} m lineales (${u})`)
     }
-    e.pots > 0 && a.push(`- Macetas: ${e.pots}`), e.microSprayStakes > 0 && a.push(`- Estacas de microaspersión: ${e.microSprayStakes} (${e.microSprayAngle})`), e.dripMeters <= 0 && e.pots <= 0 && e.microSprayStakes <= 0 && a.push("- Goteo / canteros: no indicado"), a.push(`- Sistema: ${oe[e.system]}${e.system==="multizona"&&e.wifi?" con Wi-Fi":""}`), e.system === "canilla" && ((i = t.summary) != null && i.canillaLinkLabel) && a.push(`- Conectividad de canilla: ${t.summary.canillaLinkLabel}`), a.push(`- Agua: ${se[e.water]}`), e.water === "pozo" && a.push(`- Alimentación: ${e.wellPhase === "tri" ? "Trifásica 380 V" : "Monofásica 220 V"}`), e.water === "pozo" && a.push(`- Profundidad del agua: ${{"hasta-15":"Hasta 15 m","15-35":"15 a 35 m","35-60":"35 a 60 m","mas-60":"Más de 60 m"}[e.wellDepth]}`), n != null && n.totalZones && a.push(`- Zonas estimadas: ${n.totalZones}`);
+    e.pots > 0 && a.push(`- Macetas: ${e.pots}`), e.microSprayStakes > 0 && a.push(`- Estacas de microaspersión: ${e.microSprayStakes} (${detalleEstacas(e.microSprayByAngle)})`), e.dripMeters <= 0 && e.pots <= 0 && e.microSprayStakes <= 0 && a.push("- Goteo / canteros: no indicado"), a.push(`- Sistema: ${oe[e.system]}${e.system==="multizona"&&e.wifi?" con Wi-Fi":""}`), e.system === "canilla" && ((i = t.summary) != null && i.canillaLinkLabel) && a.push(`- Conectividad de canilla: ${t.summary.canillaLinkLabel}`), a.push(`- Agua: ${se[e.water]}`), e.hasPump && a.push("- Bomba: ya tengo"), e.water === "pozo" && !e.hasPump && a.push(`- Alimentación: ${e.wellPhase === "tri" ? "Trifásica 380 V" : "Monofásica 220 V"}`), e.water === "pozo" && !e.hasPump && a.push(`- Profundidad del agua: ${{"hasta-15":"Hasta 15 m","15-35":"15 a 35 m","35-60":"35 a 60 m","mas-60":"Más de 60 m"}[e.wellDepth]}`), n != null && n.totalZones && a.push(`- Zonas estimadas: ${n.totalZones}`);
     const o = [];
     return e.rainSensor && o.push("sensor de lluvia"), e.soilSensor && o.push("sensor de humedad de suelo"), a.push(o.length ? `- Sensores: ${o.join(" y ")}` : "- Sensores: no indicados"), n != null && n.manifoldIncluded && a.push('- Colector manifold 1": incluido'), e.mpRotator && a.push("- Césped: preferencia MP Rotator"), a
 }
@@ -1082,19 +1144,9 @@ function ue() {
               <div class="choices two" id="drip-type-choices"></div>
             </div>
             <div class="stakes-block">
-              <label class="mini-label" for="stakes">Estacas de microaspersión</label>
-              <div class="stepper">
-                <button type="button" id="stakes-minus" aria-label="Restar estaca">−</button>
-                <label class="number-wrap">
-                  <input id="stakes" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="0" />
-                  <span class="unit">u.</span>
-                </label>
-                <button type="button" id="stakes-plus" aria-label="Sumar estaca">+</button>
-              </div>
-              <div class="stakes-angle" id="stakes-angle" hidden>
-                <p class="mini-label">Ángulo de las estacas</p>
-                <div class="angle-choices" id="stakes-angle-choices"></div>
-              </div>
+              <p class="mini-label" id="stakes-label">Estacas de microaspersión</p>
+              <p class="help">Elegí cuántas necesitás de cada ángulo.</p>
+              <div class="stakes-list" id="stakes-list" role="group" aria-labelledby="stakes-label"></div>
             </div>
           </section>
 
@@ -1146,6 +1198,13 @@ function ue() {
               </div>
             </div>
             <div class="choices two" id="water-choices"></div>
+            <div class="wifi-toggle" id="pump-toggle" hidden>
+              <div>
+                <strong>Ya tengo bomba</strong>
+                <div class="help" id="pump-help"></div>
+              </div>
+              <button class="switch" id="has-pump" type="button" aria-pressed="false" aria-label="Ya tengo bomba" aria-describedby="pump-help"></button>
+            </div>
             <div class="well-fields" id="well-fields" hidden>
               <p class="mini-label">Tipo de alimentación eléctrica</p>
               <div class="choices two" id="phase-choices"></div>
@@ -1215,6 +1274,27 @@ function escena() {
       </svg>`
 }
 
+// Dibuja el sector que moja cada estaca.
+function iconoAngulo(t) {
+    const sector = {
+        "90°": '<path d="M12 12V3a9 9 0 0 1 9 9z"/>',
+        "180°": '<path d="M3 12a9 9 0 0 1 18 0z"/>',
+        "360°": '<circle cx="12" cy="12" r="9"/>'
+    };
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${t === "360°" ? "" : '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2.7" opacity=".55"/>'}<g fill="currentColor">${sector[t]}</g></svg>`
+}
+
+// Devuelve la cantidad que quedó, ya limitada al tope total.
+function ponerEstacas(angulo, cantidad) {
+    const actual = l.inputs.microSprayByAngle,
+        otras = totalEstacas(actual) - (actual[angulo] || 0),
+        n = Math.min(MAX_ESTACAS - otras, Math.max(0, Math.round(Number(cantidad) || 0)));
+    return l.inputs.microSprayByAngle = {
+        ...actual,
+        [angulo]: n
+    }, n
+}
+
 function pe() {
     m("#presets").innerHTML = ce.map(t => `<button class="preset" type="button" data-preset="${t}">${t} m²</button>`).join(""), m("#drip-type-choices").innerHTML = [{
         id: "micro4mm",
@@ -1226,7 +1306,17 @@ function pe() {
         icon: "drip",
         title: 'Caño de goteo Eurodrip 1/2"',
         text: "Cercos, canteros largos y huerta."
-    }].map(dt("dripType")).join(""), m("#stakes-angle-choices").innerHTML = ["90°", "180°", "360°"].map(t => `<button class="preset" type="button" data-angle="${t}">${t}</button>`).join("")
+    }].map(dt("dripType")).join(""), m("#stakes-list").innerHTML = ANGULOS_ESTACAS.map(t => `
+    <div class="stakes-row" data-angle="${t}">
+      <span class="stakes-name">${iconoAngulo(t)}${t}</span>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Restar una estaca de ${t}">−</button>
+        <label class="number-wrap">
+          <input type="number" min="0" max="${MAX_ESTACAS}" step="1" inputmode="numeric" placeholder="0" aria-label="Cantidad de estacas de ${t}" />
+        </label>
+        <button type="button" data-step="1" aria-label="Sumar una estaca de ${t}">+</button>
+      </div>
+    </div>`).join("")
 }
 
 function de() {
@@ -1337,13 +1427,14 @@ function me() {
     }), m("#pots").addEventListener("input", t => {
         const e = Math.min(400, Math.max(0, Number(t.target.value) || 0));
         l.inputs.pots = e, Number(t.target.value) > 400 && (t.target.value = "400"), T()
-    }), m("#stakes").addEventListener("input", t => {
-        const e = Math.min(200, Math.max(0, Math.round(Number(t.target.value) || 0)));
-        l.inputs.microSprayStakes = e, Number(t.target.value) > 200 && (t.target.value = "200"), T()
-    }), m("#stakes-minus").addEventListener("click", () => {
-        l.inputs.microSprayStakes = Math.max(0, (l.inputs.microSprayStakes || 0) - 1), bt(), T()
-    }), m("#stakes-plus").addEventListener("click", () => {
-        l.inputs.microSprayStakes = Math.min(200, (l.inputs.microSprayStakes || 0) + 1), bt(), T()
+    }), m("#stakes-list").addEventListener("input", t => {
+        const n = ponerEstacas(t.target.closest("[data-angle]").dataset.angle, t.target.value);
+        Number(t.target.value) > n && (t.target.value = String(n)), T()
+    }), m("#stakes-list").addEventListener("click", t => {
+        const e = t.target.closest("[data-step]");
+        if (!e) return;
+        const angulo = e.closest("[data-angle]").dataset.angle;
+        ponerEstacas(angulo, (l.inputs.microSprayByAngle[angulo] || 0) + Number(e.dataset.step)), bt(), T()
     }), m("#presets").addEventListener("click", t => {
         const e = t.target.closest("[data-preset]");
         e && (l.inputs.lawnM2 = Number(e.dataset.preset), bt(), T())
@@ -1354,9 +1445,6 @@ function me() {
             behavior: "smooth",
             block: "start"
         }), m("#drip")?.focus())
-    }), m("#stakes-angle-choices").addEventListener("click", t => {
-        const e = t.target.closest("[data-angle]");
-        e && (l.inputs.microSprayAngle = e.dataset.angle, T())
     }), document.body.addEventListener("click", t => {
         var a, o;
         const e = t.target.closest("[data-sensor]");
@@ -1366,7 +1454,7 @@ function me() {
             return
         }
         const n = t.target.closest(".choice");
-        if (n && (l.inputs[n.dataset.group] = n.dataset.value, n.dataset.group === "dripType" && (l.inputs.dripTypeManual = !0), n.dataset.group === "system" && (l.inputs.wifi = !1, l.inputs.bluetooth = !1), T()), t.target.closest("#canilla-bluetooth") && (l.inputs.bluetooth = !l.inputs.bluetooth, T()), t.target.closest("#canilla-wifi") && (l.inputs.wifi = !l.inputs.wifi, T()), t.target.closest("#wifi") && (l.inputs.wifi = !l.inputs.wifi, T()), t.target.closest("#mp-rotator") && (l.inputs.mpRotator = !l.inputs.mpRotator, T()), t.target.closest("#manifold")) {
+        if (n && (l.inputs[n.dataset.group] = n.dataset.value, n.dataset.group === "dripType" && (l.inputs.dripTypeManual = !0), n.dataset.group === "system" && (l.inputs.wifi = !1, l.inputs.bluetooth = !1), T()), t.target.closest("#canilla-bluetooth") && (l.inputs.bluetooth = !l.inputs.bluetooth, T()), t.target.closest("#canilla-wifi") && (l.inputs.wifi = !l.inputs.wifi, T()), t.target.closest("#wifi") && (l.inputs.wifi = !l.inputs.wifi, T()), t.target.closest("#has-pump") && (l.inputs.hasPump = !l.inputs.hasPump, T()), t.target.closest("#mp-rotator") && (l.inputs.mpRotator = !l.inputs.mpRotator, T()), t.target.closest("#manifold")) {
             const i = ((o = (a = l.order) == null ? void 0 : a.summary) == null ? void 0 : o.manifoldIncluded) !== !1;
             l.inputs.manifold = !i, T()
         }(t.target.closest("#copy-btn") || t.target.closest("#copy-btn-mobile")) && Me()
@@ -1374,7 +1462,9 @@ function me() {
 }
 
 function bt() {
-    m("#lawn").value = l.inputs.lawnM2 ? String(l.inputs.lawnM2) : "", m("#lawn-range").value = String(Math.min(1500, l.inputs.lawnM2 || 0)), m("#drip").value = l.inputs.dripMeters ? String(l.inputs.dripMeters) : "", m("#pots").value = l.inputs.pots ? String(l.inputs.pots) : "", m("#stakes") && (m("#stakes").value = l.inputs.microSprayStakes ? String(l.inputs.microSprayStakes) : "")
+    m("#lawn").value = l.inputs.lawnM2 ? String(l.inputs.lawnM2) : "", m("#lawn-range").value = String(Math.min(1500, l.inputs.lawnM2 || 0)), m("#drip").value = l.inputs.dripMeters ? String(l.inputs.dripMeters) : "", m("#pots").value = l.inputs.pots ? String(l.inputs.pots) : "", document.querySelectorAll("#stakes-list [data-angle]").forEach(t => {
+        t.querySelector("input").value = String(l.inputs.microSprayByAngle[t.dataset.angle] || "")
+    })
 }
 
 function T() {
@@ -1383,15 +1473,16 @@ function T() {
 
 function vt() {
     var u, r, c, $;
+    const estacas = totalEstacas(l.inputs.microSprayByAngle);
     m("#lawn-range").style.setProperty("--fill", `${Math.min(100, (l.inputs.lawnM2 || 0) / 15)}%`), document.querySelectorAll("[data-preset]").forEach(y => {
         const P = Number(y.dataset.preset) === l.inputs.lawnM2;
         y.classList.toggle("active", P), y.setAttribute("aria-pressed", P ? "true" : "false")
-    }), m("#solo-goteo") && m("#solo-goteo").classList.toggle("active", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || l.inputs.microSprayStakes > 0)), m("#panel-goteo") && m("#panel-goteo").classList.toggle("highlight", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || l.inputs.microSprayStakes > 0 || m("#panel-goteo").classList.contains("highlight") && l.inputs.lawnM2 === 0)), document.querySelectorAll(".choice").forEach(y => {
+    }), m("#solo-goteo") && m("#solo-goteo").classList.toggle("active", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || estacas > 0)), m("#panel-goteo") && m("#panel-goteo").classList.toggle("highlight", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || estacas > 0 || m("#panel-goteo").classList.contains("highlight") && l.inputs.lawnM2 === 0)), document.querySelectorAll(".choice").forEach(y => {
         const P = y.dataset.sensor ? !!l.inputs[y.dataset.sensor] : y.dataset.group === "dripType" ? (l.inputs.dripType || sugerirTipoGoteo(l.inputs.dripMeters)) === y.dataset.value : l.inputs[y.dataset.group] === y.dataset.value;
         y.classList.toggle("selected", P), y.setAttribute("aria-pressed", P ? "true" : "false")
-    }), m("#drip-type") && (m("#drip-type").hidden = !(l.inputs.dripMeters > 0)), m("#stakes-angle") && (m("#stakes-angle").hidden = !(l.inputs.microSprayStakes > 0)), document.querySelectorAll("[data-angle]").forEach(y => {
-        const P = y.dataset.angle === (l.inputs.microSprayAngle || "360°");
-        y.classList.toggle("active", P), y.setAttribute("aria-pressed", P ? "true" : "false")
+    }), m("#drip-type") && (m("#drip-type").hidden = !(l.inputs.dripMeters > 0)), document.querySelectorAll("#stakes-list [data-angle]").forEach(y => {
+        const P = l.inputs.microSprayByAngle[y.dataset.angle] || 0;
+        y.classList.toggle("active", P > 0), y.querySelector('[data-step="-1"]').disabled = P <= 0, y.querySelector('[data-step="1"]').disabled = estacas >= MAX_ESTACAS
     });
     const t = l.inputs.system === "canilla";
     m("#canilla-bluetooth-toggle").hidden = !t, m("#canilla-wifi-toggle").hidden = !t, m("#canilla-bluetooth").classList.toggle("on", t && l.inputs.bluetooth), m("#canilla-bluetooth").setAttribute("aria-pressed", t && l.inputs.bluetooth ? "true" : "false"), m("#canilla-wifi").classList.toggle("on", t && l.inputs.wifi), m("#canilla-wifi").setAttribute("aria-pressed", t && l.inputs.wifi ? "true" : "false");
@@ -1405,7 +1496,8 @@ function vt() {
     const i = !!(($ = (c = l.order) == null ? void 0 : c.summary) != null && $.manifoldIncluded);
     m("#manifold").classList.toggle("on", i), m("#manifold").setAttribute("aria-pressed", i ? "true" : "false");
     const well = m("#well-fields");
-    if (well) well.hidden = l.inputs.water !== "pozo";
+    if (well) well.hidden = l.inputs.water !== "pozo" || l.inputs.hasPump;
+    m("#pump-toggle").hidden = !llevaBomba(l.inputs.water), m("#pump-help").textContent = l.inputs.water === "tanque" ? "No la sumamos al presupuesto. El Presscontrol sí va incluido." : "No la sumamos al presupuesto.", m("#has-pump").classList.toggle("on", l.inputs.hasPump), m("#has-pump").setAttribute("aria-pressed", l.inputs.hasPump ? "true" : "false");
     he(), fe(), ge()
 }
 
@@ -1488,7 +1580,7 @@ function be(t, e) {
         const o = a.lawnKind === "rotor" ? "rotores" : a.lawnKind === "mp" ? "MP Rotator" : "toberas";
         n.push(`${a.lawnHeads} ${o} en ${a.lawnZones} zona${a.lawnZones===1?"":"s"} de césped`)
     }
-    t.inputs.dripMeters > 0 && n.push(t.inputs.dripType === "eurodrip16mm" ? 'Goteo con caño Eurodrip 1/2" 16 mm' : "Goteo con microgoteo de 4 mm"), t.inputs.microSprayStakes > 0 && n.push(`${t.inputs.microSprayStakes} estaca${t.inputs.microSprayStakes===1?"":"s"} de microaspersión ${t.inputs.microSprayAngle}`), a.canillaLinkLabel && n.push(`Conectividad: ${a.canillaLinkLabel}`);
+    t.inputs.dripMeters > 0 && n.push(t.inputs.dripType === "eurodrip16mm" ? 'Goteo con caño Eurodrip 1/2" 16 mm' : "Goteo con microgoteo de 4 mm"), t.inputs.microSprayStakes > 0 && n.push(`${t.inputs.microSprayStakes} estaca${t.inputs.microSprayStakes===1?"":"s"} de microaspersión ${angulosPedidos(t.inputs.microSprayByAngle).length === 1 ? detalleEstacas(t.inputs.microSprayByAngle) : `(${detalleEstacas(t.inputs.microSprayByAngle)})`}`), a.canillaLinkLabel && n.push(`Conectividad: ${a.canillaLinkLabel}`);
     for (const o of t.groups) o.detail && n.push(`${o.title}: ${o.detail}`);
     for (const o of t.notices) o === V.manifoldVariants || gt(o) || n.push(o);
     return n.length ? `
@@ -1550,5 +1642,6 @@ if (typeof document !== "undefined") ye().catch(t => {
 export {
     ee as armarPedido,
     yt as indexarCatalogo,
+    ht as mensajeWhatsApp,
     sugerirTipoGoteo
 };
