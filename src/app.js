@@ -1436,6 +1436,9 @@ function me() {
     }), m("#stakes-list").addEventListener("input", t => {
         const n = ponerEstacas(t.target.closest("[data-angle]").dataset.angle, t.target.value);
         Number(t.target.value) > n && (t.target.value = String(n)), T()
+    }), m("#stakes-list").addEventListener("focusout", t => {
+        // Al salir del campo queda la cantidad que se cotiza: redondeada, sin negativos y dentro del tope.
+        t.target.matches("input") && (t.target.value = String(l.inputs.microSprayByAngle[t.target.closest("[data-angle]").dataset.angle] || ""))
     }), m("#stakes-list").addEventListener("click", t => {
         const e = t.target.closest("[data-step]");
         if (!e) return;
