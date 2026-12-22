@@ -163,7 +163,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   .presets { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 600px) {
-  .scene { height: 230px; margin-top: -20px; }
+  .scene { height: 230px; margin-top: -20px; overflow: visible; }
   .choices.two { grid-template-columns: 1fr 1fr; }
   .perks { grid-template-columns: repeat(4, 1fr); padding: 18px 20px; }
   .panel { padding: 24px; }
