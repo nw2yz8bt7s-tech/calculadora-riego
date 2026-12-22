@@ -69,6 +69,7 @@ function mt(t) {
 function Q(t, e) {
     return Math.round((Number(t) || 0) * (Number(e) || 0))
 }
+const SIN_CANO = "El presupuesto no incluye caño. No hacemos envíos de caños, por eso no los vendemos por la web.";
 const tt = "Irrigar no realiza instalaciones.",
     p = {
         psu04: "tobera-hunter-psu-04-con-boquilla-a-eleccion",
@@ -967,6 +968,7 @@ const w = t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
         wifi: w('<path d="M5 10.5a10 10 0 0 1 14 0"/><path d="M8 13.5a6 6 0 0 1 8 0"/><path d="M12 18h.01"/>'),
         bluetooth: w('<path d="M8 7l8 5-8 5V7z"/><path d="M12 3v18"/><path d="M8 12h8"/>'),
         truck: w('<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>'),
+        info: w('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>'),
         whatsapp: w('<path d="M3.5 20.5l1.3-4.2a8.7 8.7 0 1 1 3.1 3z"/><path d="M9.3 7.8c-.9.6-1 1.7-.5 2.9 1 2.2 2.5 3.7 4.7 4.6 1.2.4 2.2.2 2.8-.7l-2-1.5-1.1.8c-1-.5-1.7-1.2-2.2-2.2l.8-1.1z"/>'),
         copy: w('<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
         check: w('<path d="M5 12.5l4.2 4.2L19 7.5"/>'),
@@ -1024,7 +1026,7 @@ function ht(t) {
     if (!(t != null && t.ready)) return `Hola Irrigar, quiero armar un pedido de riego.
 
 ${tt}`;
-    const e = ["Hola Irrigar, armé este pedido con la Calculadora de Riego:", "", ...re(t), "", ...le(t), "", `Total: ${I(t.totals.subtotal)}`, `10% OFF efectivo o transferencia: ${I(t.totals.transfer)}`, `3 cuotas sin interés: ${I(t.totals.installment,{cents:!0})}`, t.totals.shipping.free ? "Envío: Envío gratis incluido" : `Envío: ${t.totals.shipping.label}`];
+    const e = ["Hola Irrigar, armé este pedido con la Calculadora de Riego:", "", ...re(t), "", ...le(t), "", ...(t.lines.length ? [SIN_CANO, ""] : []), `Total: ${I(t.totals.subtotal)}`, `10% OFF efectivo o transferencia: ${I(t.totals.transfer)}`, `3 cuotas sin interés: ${I(t.totals.installment,{cents:!0})}`, t.totals.shipping.free ? "Envío: Envío gratis incluido" : `Envío: ${t.totals.shipping.label}`];
     if (t.consult.length) {
         e.push("", "Consultar disponibilidad por WhatsApp");
         for (const n of t.consult) {
@@ -1344,7 +1346,7 @@ function de() {
         id: "tanque",
         icon: "tank",
         title: "Tanque o cisterna",
-        text: "Suma bomba y Presscontrol."
+        text: textoTanque(!1)
     }, {
         id: "pozo",
         icon: "well",
@@ -1400,6 +1402,10 @@ function de() {
       <span class="tick">${N("check")}</span>
     </button>
   `).join("")
+}
+
+function textoTanque(hasPump) {
+    return hasPump ? "Suma Presscontrol." : "Suma bomba y Presscontrol."
 }
 
 function dt(t) {
@@ -1497,6 +1503,7 @@ function vt() {
     m("#manifold").classList.toggle("on", i), m("#manifold").setAttribute("aria-pressed", i ? "true" : "false");
     const well = m("#well-fields");
     if (well) well.hidden = l.inputs.water !== "pozo" || l.inputs.hasPump;
+    m('[data-group="water"][data-value="tanque"] strong + span').textContent = textoTanque(l.inputs.hasPump);
     m("#pump-toggle").hidden = !llevaBomba(l.inputs.water), m("#pump-help").textContent = l.inputs.water === "tanque" ? "No la sumamos al presupuesto. El Presscontrol sí va incluido." : "No la sumamos al presupuesto.", m("#has-pump").classList.toggle("on", l.inputs.hasPump), m("#has-pump").setAttribute("aria-pressed", l.inputs.hasPump ? "true" : "false");
     he(), fe(), ge()
 }
@@ -1562,7 +1569,7 @@ function fe() {
           ${e.consult.map(c=>`<li><a href="${c.url}" target="_blank" rel="noopener">${c.qty} × ${c.name}${c.variantLabel?` · ${c.variantLabel}`:""}</a></li>`).join("")}
         </ul>
       </section>` : "";
-    t.innerHTML = `${ayuda}${o}${i?`<section class="materials"><h2>Materiales</h2>${i}</section>`:""}${u}${be(e,n)}`, t.querySelectorAll(".product-icon img").forEach(c => {
+    t.innerHTML = `${ayuda}${o}${i?`<section class="materials"><h2>Materiales</h2><p class="materials-note">${N("info")}<span>${SIN_CANO}</span></p>${i}</section>`:""}${u}${be(e,n)}`, t.querySelectorAll(".product-icon img").forEach(c => {
         c.addEventListener("error", () => {
             c.parentElement.innerHTML = N("droplet")
         })
@@ -1643,5 +1650,7 @@ export {
     ee as armarPedido,
     yt as indexarCatalogo,
     ht as mensajeWhatsApp,
+    textoTanque,
+    SIN_CANO,
     sugerirTipoGoteo
 };
