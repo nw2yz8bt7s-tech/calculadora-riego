@@ -894,20 +894,22 @@ const w = t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
     ae = {
         droplet: w('<path d="M12 3s6 6.2 6 10.2A6 6 0 1 1 6 13.2C6 9.2 12 3 12 3z"/>'),
         lawn: w('<path d="M4 19c2-6 4-9 8-9s6 3 8 9"/><path d="M12 10V5"/><path d="M9 7c1.2-1.6 2.2-2.4 3-3 0.8.6 1.8 1.4 3 3"/>'),
-        drip: w('<path d="M12 4v7"/><path d="M8 11h8"/><path d="M7 15c0 1.7 1.3 3 3 3"/><path d="M17 15c0 1.7-1.3 3-3 3"/><path d="M12 14v6"/>'),
+        drip: w('<path d="M3 6h18"/><path d="M7 6v2"/><path d="M17 6v2"/><path d="M7 12s2 2.3 2 3.7a2 2 0 0 1-4 0C5 14.3 7 12 7 12z"/><path d="M17 12s2 2.3 2 3.7a2 2 0 0 1-4 0c0-1.4 2-3.7 2-3.7z"/>'),
         pot: w('<path d="M8 10h8l-1 9H9L8 10z"/><path d="M7 10h10"/><path d="M12 10V6"/><path d="M10 6c.6-1.4 1.4-2 2-2s1.4.6 2 2"/>'),
-        tap: w('<path d="M5 10h8a3 3 0 0 1 3 3v1"/><path d="M16 14h3"/><path d="M7 10V7h4v3"/><path d="M12 18v2"/><path d="M10 20h4"/>'),
+        tap: w('<path d="M3 9h9a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H3z"/><path d="M8 9V5"/><path d="M5 5h6"/><path d="M15 18.5v2"/>'),
         zones: w('<rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="13" width="7" height="7" rx="1.5"/><rect x="13.5" y="13" width="7" height="7" rx="1.5"/>'),
-        pressure: w('<path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l4-3"/><path d="M4 20h6"/>'),
-        lowPressure: w('<path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l2 3"/><path d="M4 20h6"/>'),
-        tank: w('<path d="M6 8h12v11H6z"/><path d="M8 8V6h8v2"/><path d="M9 13h6"/>'),
-        well: w('<path d="M5 10h14"/><path d="M7 10v9h10v-9"/><path d="M9 7h6l1 3H8l1-3z"/><path d="M12 13v3"/>'),
+        pressure: w('<path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.2"/>'),
+        lowPressure: w('<path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 12l-4.5 2.5"/><circle cx="12" cy="12" r="1.2"/>'),
+        tank: w('<path d="M5 7v12c0 1.1 3.1 2 7 2s7-.9 7-2V7"/><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 13c1.2 1 2.4 1 3.5 0s2.3-1 3.5 0 2.4 1 3.5 0 2.3-1 3.5 0"/>'),
+        well: w('<path d="M4 9l8-6 8 6"/><path d="M6 8v6"/><path d="M18 8v6"/><path d="M4 14h16l-1.5 7h-13z"/><path d="M12 5v5"/><path d="M10 10h4"/>'),
         wifi: w('<path d="M5 10.5a10 10 0 0 1 14 0"/><path d="M8 13.5a6 6 0 0 1 8 0"/><path d="M12 18h.01"/>'),
         bluetooth: w('<path d="M8 7l8 5-8 5V7z"/><path d="M12 3v18"/><path d="M8 12h8"/>'),
         truck: w('<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>'),
-        whatsapp: w('<path d="M5 19l1.2-3.4A7.5 7.5 0 1 1 9 18.2L5 19z"/><path d="M9.2 9.4c.2 2.4 2.1 4.4 4.5 4.8l1.2-1.2 1.8.7-.4 1.6c-3.3.6-7.2-2.4-8-5.8l1.5-.6.7 1.7-1.3.8z"/>'),
+        whatsapp: w('<path d="M3.5 20.5l1.3-4.2a8.7 8.7 0 1 1 3.1 3z"/><path d="M9.3 7.8c-.9.6-1 1.7-.5 2.9 1 2.2 2.5 3.7 4.7 4.6 1.2.4 2.2.2 2.8-.7l-2-1.5-1.1.8c-1-.5-1.7-1.2-2.2-2.2l.8-1.1z"/>'),
         copy: w('<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
         check: w('<path d="M5 12.5l4.2 4.2L19 7.5"/>'),
+        tag: w('<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.3"/>'),
+        card: w('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h3"/>'),
         leaf: w('<path d="M5 19c8 0 13-6 14-14-8 1-14 6-14 14z"/><path d="M5 19c3-4 7-7 12-9"/>'),
         pin: w('<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="1.8"/>'),
         rain: w('<path d="M7 15a4 4 0 0 1 .4-8 5 5 0 0 1 9.5 1.4A3.5 3.5 0 0 1 17 15H7z"/><path d="M8 18v2"/><path d="M12 18v2"/><path d="M16 18v2"/>'),
@@ -999,22 +1001,29 @@ function nt(t) {
 function ue() {
     const t = m("#app");
     t.innerHTML = `
-    <header class="topbar">
-      <div class="shell topbar-inner">
-        <div class="brand-mark">
-          <img src="${nt("logo_irrigar.svg")}" alt="Irrigar" width="135" height="54" />
+    <header class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-top">
+          <a class="brand-mark" href="https://irrigar.com.ar/" aria-label="Ir a la tienda de Irrigar">
+            <img src="${nt("logo_irrigar.svg")}" alt="Irrigar" width="135" height="54" />
+          </a>
+          <a class="hero-link" href="https://irrigar.com.ar/">Ir a la tienda</a>
+        </div>
+        <div class="hero-copy">
+          <h1>Armá tu riego en menos de un minuto</h1>
+          <p>Contanos cómo es tu jardín y te armamos la lista de materiales con precios. Después la pedís por WhatsApp.</p>
         </div>
       </div>
+      ${escena()}
     </header>
 
     <main class="shell">
-      <section class="hero">
-        <div class="hero-card">
-          <div class="eyebrow">Calculadora de Riego Online</div>
-          <h1>Armá tu riego en menos de un minuto</h1>
-          <p>Materiales de Irrigar, con precio y pedido por WhatsApp.</p>
-        </div>
-      </section>
+      <ul class="perks">
+        <li>${N("tag")}<span><strong>10% OFF</strong> en efectivo o transferencia</span></li>
+        <li>${N("card")}<span><strong>3 cuotas</strong> sin interés</span></li>
+        <li>${N("truck")}<span><strong>Envío gratis</strong> desde ${I(U)}</span></li>
+        <li>${N("pin")}<span><strong>Retiro</strong> en Pinamar y Valeria del Mar</span></li>
+      </ul>
 
       <div class="layout">
         <form class="stack" id="calc-form">
@@ -1023,16 +1032,17 @@ function ue() {
               <div class="step">1</div>
               <div>
                 <h2>Césped</h2>
+                <p class="help">Elegí una medida o escribí los metros cuadrados.</p>
               </div>
             </div>
             <div class="presets" id="presets"></div>
             <button class="preset preset-drip" type="button" id="solo-goteo">Solo goteo / canteros</button>
             <div class="field-row">
               <label class="number-wrap">
-                <input id="lawn" type="number" min="0" max="5000" step="1" inputmode="decimal" placeholder="0" />
+                <input id="lawn" aria-label="Metros cuadrados de césped" type="number" min="0" max="5000" step="1" inputmode="decimal" placeholder="0" />
                 <span class="unit">m²</span>
               </label>
-              <input id="lawn-range" type="range" min="0" max="1500" step="10" />
+              <input id="lawn-range" aria-label="Ajustar los metros cuadrados de césped" type="range" min="0" max="1500" step="10" />
             </div>
             <div class="wifi-toggle" id="mp-toggle" hidden>
               <div>
@@ -1048,6 +1058,7 @@ function ue() {
               <div class="step">2</div>
               <div>
                 <h2>Goteo / Canteros</h2>
+                <p class="help">Para canteros, cercos, huerta y macetas. Completá solo lo que tengas.</p>
               </div>
             </div>
             <div class="split">
@@ -1068,7 +1079,7 @@ function ue() {
             </div>
             <div class="drip-type" id="drip-type" hidden>
               <p class="mini-label">Tipo de caño de goteo</p>
-              <div class="choices" id="drip-type-choices"></div>
+              <div class="choices two" id="drip-type-choices"></div>
             </div>
             <div class="stakes-block">
               <label class="mini-label" for="stakes">Estacas de microaspersión</label>
@@ -1092,20 +1103,21 @@ function ue() {
               <div class="step">3</div>
               <div>
                 <h2>Tipo de sistema</h2>
+                <p class="help">Cómo se va a prender y apagar el riego.</p>
               </div>
             </div>
             <div class="choices two" id="system-choices"></div>
             <div class="wifi-toggle" id="canilla-bluetooth-toggle" hidden>
               <div>
                 <strong>Con Bluetooth</strong>
-                <div class="help">Control desde el celular cerca del jardín — Hunter BTT o RainPoint.</div>
+                <div class="help">Lo manejás con el celular, cerca del jardín. Hunter BTT o RainPoint.</div>
               </div>
               <button class="switch" id="canilla-bluetooth" type="button" aria-pressed="false" aria-label="Con Bluetooth"></button>
             </div>
             <div class="wifi-toggle" id="canilla-wifi-toggle" hidden>
               <div>
                 <strong>Con Wi-Fi</strong>
-                <div class="help">Control desde cualquier lugar con app — incluye Hub Wi-Fi RainPoint.</div>
+                <div class="help">Lo manejás con la app desde cualquier lugar. Incluye el Hub Wi-Fi RainPoint.</div>
               </div>
               <button class="switch" id="canilla-wifi" type="button" aria-pressed="false" aria-label="Con Wi-Fi"></button>
             </div>
@@ -1130,9 +1142,10 @@ function ue() {
               <div class="step">4</div>
               <div>
                 <h2>Fuente de agua</h2>
+                <p class="help">De dónde sale el agua para regar.</p>
               </div>
             </div>
-            <div class="choices" id="water-choices"></div>
+            <div class="choices two" id="water-choices"></div>
             <div class="well-fields" id="well-fields" hidden>
               <p class="mini-label">Tipo de alimentación eléctrica</p>
               <div class="choices two" id="phase-choices"></div>
@@ -1147,9 +1160,10 @@ function ue() {
               <div class="step">5</div>
               <div>
                 <h2>Sensores</h2>
+                <p class="help">Opcionales. Podés sumar uno, los dos o ninguno.</p>
               </div>
             </div>
-            <div class="choices" id="sensor-choices"></div>
+            <div class="choices two" id="sensor-choices"></div>
           </section>
         </form>
 
@@ -1159,11 +1173,46 @@ function ue() {
         </aside>
       </div>
 
-      <p class="footer-note">${tt} Pinamar y Valeria del Mar.</p>
     </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div>
+          <strong>Irrigar</strong>
+          <p>Riego, bombas y piscinas desde 2002. ${tt} Vendemos los materiales y te asesoramos.</p>
+        </div>
+        <div>
+          <strong>Pinamar</strong>
+          <p>Av. Intermédanos 901<br><a href="tel:+542254495519">(02254) 495519</a></p>
+        </div>
+        <div>
+          <strong>Valeria del Mar</strong>
+          <p>Av. Espora 2248</p>
+        </div>
+      </div>
+    </footer>
 
     <div class="mobile-bar" id="mobile-bar" hidden></div>
   `, pe(), de(), me(), bt(), T()
+}
+
+function escena() {
+    const pino = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-4 0h8v-34h-8z" fill="#5b4332"/><path d="M0-128l30 44H17l23 34H24l24 32H-48l24-32h-16l23-34h-13z" fill="#1d5433"/><path d="M0-128l30 44H17l23 34H24l24 32H0z" fill="#17452a"/></g>`,
+        gotas = "M0 0C-14-62-66-92-128-66M0 0C-10-52-44-70-84-46M0 0C14-62 66-92 128-66M0 0C10-52 44-70 84-46M0 0C-4-60-22-96-52-104M0 0C4-60 22-96 52-104";
+    return `
+      <svg class="scene" viewBox="0 0 760 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="545" cy="96" r="30" fill="#f6d77a"/>
+        <path d="M0 214c120-58 230-60 360-22s260 22 400-30v138H0z" fill="#3b7d52"/>
+        ${pino(70, 226, .92)}${pino(142, 216, .66)}${pino(690, 212, 1.05)}${pino(620, 206, .7)}
+        <path d="M0 246c150-44 300-40 430-18s230 12 330-14v86H0z" fill="#69ab4c"/>
+        <path d="M0 276c190-30 420-26 760-12v36H0z" fill="#7ec141"/>
+        <g transform="translate(380 246)">
+          <path d="${gotas}" fill="none" stroke="#e9f8ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 10" class="spray"/>
+          <path d="M-7 30V4h14v26z" fill="#1d1d1e"/><path d="M-10-4h20v9h-20z" fill="#33403a"/>
+        </g>
+        <path d="M488 282h150" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+        ${[506, 545, 584, 623].map((t, e) => `<g transform="translate(${t} 281)"><path d="M0 0v-22" stroke="#1d5433" stroke-width="3"/><path d="M0-8c-13 0-15-9-15-13 10 0 15 5 15 13zM0-12c13 0 15-9 15-13-10 0-15 5-15 13z" fill="#1d5433"/><circle cy="-29" r="7.5" fill="${e % 2 ? "#ffffff" : "#f6d77a"}"/></g>`).join("")}
+      </svg>`
 }
 
 function pe() {
@@ -1334,13 +1383,15 @@ function T() {
 
 function vt() {
     var u, r, c, $;
-    document.querySelectorAll("[data-preset]").forEach(y => {
-        y.classList.toggle("active", Number(y.dataset.preset) === l.inputs.lawnM2)
+    m("#lawn-range").style.setProperty("--fill", `${Math.min(100, (l.inputs.lawnM2 || 0) / 15)}%`), document.querySelectorAll("[data-preset]").forEach(y => {
+        const P = Number(y.dataset.preset) === l.inputs.lawnM2;
+        y.classList.toggle("active", P), y.setAttribute("aria-pressed", P ? "true" : "false")
     }), m("#solo-goteo") && m("#solo-goteo").classList.toggle("active", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || l.inputs.microSprayStakes > 0)), m("#panel-goteo") && m("#panel-goteo").classList.toggle("highlight", l.inputs.lawnM2 === 0 && (l.inputs.dripMeters > 0 || l.inputs.pots > 0 || l.inputs.microSprayStakes > 0 || m("#panel-goteo").classList.contains("highlight") && l.inputs.lawnM2 === 0)), document.querySelectorAll(".choice").forEach(y => {
         const P = y.dataset.sensor ? !!l.inputs[y.dataset.sensor] : y.dataset.group === "dripType" ? (l.inputs.dripType || sugerirTipoGoteo(l.inputs.dripMeters)) === y.dataset.value : l.inputs[y.dataset.group] === y.dataset.value;
         y.classList.toggle("selected", P), y.setAttribute("aria-pressed", P ? "true" : "false")
     }), m("#drip-type") && (m("#drip-type").hidden = !(l.inputs.dripMeters > 0)), m("#stakes-angle") && (m("#stakes-angle").hidden = !(l.inputs.microSprayStakes > 0)), document.querySelectorAll("[data-angle]").forEach(y => {
-        y.classList.toggle("active", y.dataset.angle === (l.inputs.microSprayAngle || "360°"))
+        const P = y.dataset.angle === (l.inputs.microSprayAngle || "360°");
+        y.classList.toggle("active", P), y.setAttribute("aria-pressed", P ? "true" : "false")
     });
     const t = l.inputs.system === "canilla";
     m("#canilla-bluetooth-toggle").hidden = !t, m("#canilla-wifi-toggle").hidden = !t, m("#canilla-bluetooth").classList.toggle("on", t && l.inputs.bluetooth), m("#canilla-bluetooth").setAttribute("aria-pressed", t && l.inputs.bluetooth ? "true" : "false"), m("#canilla-wifi").classList.toggle("on", t && l.inputs.wifi), m("#canilla-wifi").setAttribute("aria-pressed", t && l.inputs.wifi ? "true" : "false");
@@ -1364,7 +1415,10 @@ function he() {
     if (!(e != null && e.ready)) {
         t.innerHTML = `
       <h2>Tu presupuesto</h2>
-      <p class="price-sub">Completá el césped, el goteo o las estacas para ver la lista.</p>
+      <div class="summary-empty">
+        <span>${N("droplet")}</span>
+        <p>Completá el césped, el goteo, las macetas o las estacas y acá aparecen los materiales con su precio.</p>
+      </div>
     `;
         return
     }
@@ -1396,12 +1450,7 @@ function fe() {
     const t = m("#results"),
         e = l.order;
     if (!(e != null && e.ready)) {
-        t.innerHTML = `
-      <div class="empty">
-        <h2>Todavía no hay materiales</h2>
-        <p class="help">Elegí césped, goteo / canteros o estacas de microaspersión para ver la propuesta.</p>
-      </div>
-    `;
+        t.innerHTML = "";
         return
     }
     const n = !!((r = m("#tech-detail")) != null && r.open),
@@ -1421,7 +1470,7 @@ function fe() {
           ${e.consult.map(c=>`<li><a href="${c.url}" target="_blank" rel="noopener">${c.qty} × ${c.name}${c.variantLabel?` · ${c.variantLabel}`:""}</a></li>`).join("")}
         </ul>
       </section>` : "";
-    t.innerHTML = `${o}${ayuda}${i}${u}${be(e,n)}`, t.querySelectorAll(".product-icon img").forEach(c => {
+    t.innerHTML = `${ayuda}${o}${i?`<section class="materials"><h2>Materiales</h2>${i}</section>`:""}${u}${be(e,n)}`, t.querySelectorAll(".product-icon img").forEach(c => {
         c.addEventListener("error", () => {
             c.parentElement.innerHTML = N("droplet")
         })
@@ -1460,7 +1509,7 @@ function ve(t) {
         <h3><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a></h3>
         ${t.variantLabel?`<p>${t.variantLabel}</p>`:""}
         <div class="product-meta">
-          <span class="qty">${t.qty} u.</span>
+          <span class="qty">${t.qty} ${t.qty===1?"unidad":"unidades"}</span>
           <span class="line-price">${I(t.lineTotal)}</span>
         </div>
       </div>
@@ -1476,10 +1525,10 @@ function ge() {
         return
     }
     t.hidden = !1, t.innerHTML = `
-    <div>
-      <small>10% OFF transferencia</small>
+    <a class="bar-total" href="#summary" aria-label="Ver el presupuesto y los materiales">
+      <small>Con 10% OFF · Ver lista</small>
       <strong>${I(e.totals.transfer)}</strong>
-    </div>
+    </a>
     <a class="primary" href="${ft(e)}" target="_blank" rel="noopener">${N("whatsapp")} WhatsApp</a>
   `
 }
