@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#215C38">
+<meta name="description" content="Respondé tres preguntas y mirá qué programador de riego RainPoint, Hunter o Rain Bird va con tu jardín.">
+<title>¿Qué programador de riego necesitás? | Irrigar</title>
+<link rel="icon" href="logo_irrigar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra"><a href="https://irrigar.com.ar/" aria-label="Ir a la tienda de Irrigar"><img src="logo_irrigar.svg" alt="Irrigar" width="575" height="230"></a></header>
+
+<main>
+  <h1 id="titulo" tabindex="-1">¿Qué programador de riego necesitás?</h1>
+  <p class="bajada" id="bajada">Respondé tres preguntas y te mostramos los modelos que van con tu riego.</p>
+  <noscript><p class="aviso">Para usar el selector, activá JavaScript. Si preferís, <a href="https://wa.me/5492254595590">escribinos por WhatsApp</a>.</p></noscript>
+
+  <ol class="pasos" id="pasos" aria-label="Tus respuestas"></ol>
+
+  <section id="cuestionario" aria-labelledby="tituloPregunta" hidden>
+    <p class="cuenta" id="cuenta"></p>
+    <h2 id="tituloPregunta" tabindex="-1"></h2>
+    <p class="nota" id="ayuda"></p>
+    <ul class="opciones" id="opciones"></ul>
+    <div class="pie">
+      <a class="boton sec" id="volver">Volver</a>
+      <p>¿No estás seguro? <a id="waDuda" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+    </div>
+  </section>
+
+  <section id="resultado" aria-labelledby="titulo" hidden>
+    <p class="aviso" id="aviso"></p>
+    <div class="diferencia" id="diferencia">
+      <h2 id="diferenciaTitulo"></h2>
+      <p id="diferenciaTexto"></p>
+    </div>
+    <ul class="modelos" id="modelos"></ul>
+    <p class="nota" id="nota220">Para riego enterrado, estos equipos necesitan corriente eléctrica. Si no tenés 220 V cerca, escribinos antes de elegir.</p>
+    <p class="nota" id="notaFotos">La disponibilidad puede cambiar. Confirmala en la tienda antes de comprar.</p>
+    <div class="cierre">
+      <div>
+        <h2 id="cierreTitulo"></h2>
+        <p id="cierreTexto"></p>
+      </div>
+      <div class="acciones">
+        <a class="boton" id="waResumen" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="boton sec" href="#">Empezar de nuevo</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p>No hacemos instalaciones. Vendemos los equipos y te asesoramos para que elijas el correcto.</p></footer>
+
+<script src="src/productos.js"></script>
+<script src="src/selector.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
