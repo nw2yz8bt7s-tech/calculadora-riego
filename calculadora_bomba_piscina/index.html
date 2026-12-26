@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#215C38">
+<meta name="description" content="Poné las medidas de tu pileta y mirá qué bomba Vulcano le corresponde.">
+<title>¿Qué bomba necesita tu pileta? | Irrigar</title>
+<link rel="icon" href="logo_irrigar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra"><a href="https://irrigar.com.ar/" aria-label="Ir a la tienda de Irrigar"><img src="logo_irrigar.svg" alt="Irrigar" width="575" height="230"></a></header>
+
+<main>
+  <div class="intro">
+    <h1>¿Qué bomba necesita tu pileta?</h1>
+    <p>Poné las medidas de tu pileta rectangular. Te decimos cuántos litros tiene y qué bomba Vulcano le corresponde.</p>
+  </div>
+
+  <div class="columnas">
+    <div class="lado">
+      <form id="formulario" class="caja" novalidate>
+        <h2>Medidas de la pileta</h2>
+        <div class="dos">
+          <div class="campo">
+            <label for="largo">Largo</label>
+            <div class="medida"><input id="largo" inputmode="decimal" autocomplete="off" placeholder="8" aria-describedby="error-largo"><span aria-hidden="true">m</span></div>
+            <p class="error" id="error-largo" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="ancho">Ancho</label>
+            <div class="medida"><input id="ancho" inputmode="decimal" autocomplete="off" placeholder="4" aria-describedby="error-ancho"><span aria-hidden="true">m</span></div>
+            <p class="error" id="error-ancho" role="alert"></p>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="profundidad">Profundidad media</label>
+          <div class="medida"><input id="profundidad" inputmode="decimal" autocomplete="off" placeholder="1,4" aria-describedby="error-profundidad ayuda-profundidad"><span aria-hidden="true">m</span></div>
+          <p class="error" id="error-profundidad" role="alert"></p>
+          <p class="nota" id="ayuda-profundidad">Sumá la parte más baja y la más honda, y dividí por 2. Ejemplo: 1 m y 1,8 m dan 1,4 m.</p>
+        </div>
+        <div class="confirmar" id="confirmar" role="group" aria-labelledby="confirmarTitulo" hidden>
+          <strong id="confirmarTitulo">¿Las medidas están en metros?</strong>
+          <p id="confirmarQue"></p>
+          <div class="acciones"><button type="button" id="confirmarSi">Sí, calcular</button><button type="button" class="sec" id="confirmarNo">Corregir</button></div>
+        </div>
+        <button class="calcular">Calcular</button>
+      </form>
+      <aside class="forma">
+        <svg viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="24" cy="16" rx="21" ry="12.5"/><path d="M12 16c3-2.5 5-2.5 8 0s5 2.5 8 0 5-2.5 8 0"/></svg>
+        <p><strong>¿Es redonda u ovalada?</strong> <a id="waForma" target="_blank" rel="noopener">Escribinos por WhatsApp</a> y te ayudamos a elegir.</p>
+      </aside>
+    </div>
+
+    <div class="salida">
+      <div class="espera" id="espera">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path class="agua" d="M40 62 210 62 280 122 110 122Z"/>
+          <path class="borde" d="M40 62 210 62 280 122 110 122Z"/>
+          <path class="ola" d="M98 84c10-6 17-6 27 0s17 6 27 0 17-6 27 0 17 6 27 0M128 103c10-6 17-6 27 0s17 6 27 0 17-6 27 0"/>
+          <path class="cota" d="M40 44H210M40 38v12M210 38v12M228 58l66 56M224 63l8-9M290 119l8-9"/>
+          <text x="125" y="34">Largo</text><text x="286" y="80">Ancho</text>
+        </svg>
+        <p>Completá las medidas y tocá «Calcular». Acá vas a ver los litros y la bomba para tu pileta.</p>
+      </div>
+      <section id="resultado" tabindex="-1" aria-labelledby="tituloBombas" hidden>
+        <dl class="numeros">
+          <div><dt>Tu pileta tiene</dt><dd><strong id="litros"></strong> litros</dd></div>
+          <div><dt>Caudal de referencia</dt><dd><strong id="caudal"></strong> litros por hora</dd><dd class="nota"><span id="caudalM3"></span> m³/h. Es lo que hace falta para pasar toda el agua por el filtro en 8 horas.</dd></div>
+        </dl>
+        <h2 id="tituloBombas"></h2>
+        <p class="limite" id="limite" hidden></p>
+        <p class="diferencias" id="diferencias"></p>
+        <ul class="bombas" id="bombas"></ul>
+        <div class="sin-bomba" id="sinBomba" hidden>
+          <p>Con más de 130.000 litros conviene ver tu caso antes de elegir. Mandanos las medidas por WhatsApp: el mensaje ya está escrito.</p>
+          <a class="boton" id="waGrande" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+        <p class="nota" id="aclaracion">El caudal máximo es el de la bomba sola: con la cañería y el filtro conectados, mueve menos agua. La altura máxima es lo más alto que puede subirla.</p>
+        <div class="ayuda" id="ayuda">
+          <div>
+            <h3 id="tituloAyuda"></h3>
+            <p>El mensaje ya lleva tus medidas, los litros y lo que te sugerimos. Contanos también qué filtro tenés y si hay cascada o hidromasaje.</p>
+          </div>
+          <a class="boton" id="waResumen" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><p>No hacemos colocaciones. Vendemos los equipos y te asesoramos para que elijas el correcto.</p></footer>
+
+<template id="dibujo"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 74h104M24 74v-8M92 74v-8"/><rect x="14" y="34" width="34" height="32" rx="5"/><path d="M20 34v-7h22v7M31 27v-9M48 42h12v18H48"/><rect x="60" y="36" width="44" height="28" rx="8"/><path d="M72 36v28M80 36v28M88 36v28M104 44h6v12h-6"/></svg><span>Mirá la foto en la tienda</span></template>
+<script src="src/productos.js"></script>
+<script src="src/calcular.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

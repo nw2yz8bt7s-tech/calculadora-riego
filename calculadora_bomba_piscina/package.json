@@ -1,0 +1,6 @@
+{
+  "name": "calculadora-bomba-piscina",
+  "private": true,
+  "description": "Calculadora de bomba para piscina de Irrigar. Sin dependencias.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}
