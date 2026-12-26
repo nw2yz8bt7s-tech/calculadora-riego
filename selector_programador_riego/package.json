@@ -1,0 +1,6 @@
+{
+  "name": "selector-programador-riego",
+  "private": true,
+  "description": "Selector de programador de riego de Irrigar. Sin dependencias.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}
