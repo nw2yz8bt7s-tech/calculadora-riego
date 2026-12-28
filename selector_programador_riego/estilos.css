@@ -49,6 +49,7 @@ h2 { font-size: 21px; }
 .lleno { fill: var(--acento); stroke: none; }
 .cortas { grid-template-columns: 1fr 1fr; }
 .cortas .opcion { justify-content: center; min-height: 68px; text-align: center; }
+.cortas.de-7 li:last-child { grid-column: span 2; }
 .pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 18px; font-size: 15px; }
 .pie p a { display: inline-block; padding: 11px 0; font-weight: 600; }
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border: 1px solid var(--verde); border-radius: 999px; background: var(--verde); color: #fff; font: 600 15px/1.25 var(--titulos); text-align: center; text-decoration: none; }
@@ -91,13 +92,13 @@ footer { padding: 18px 16px 24px; border-top: 1px solid var(--borde); font-size:
   .opciones.de-2 { grid-template-columns: 1fr 1fr; }
   .opciones.de-3 { grid-template-columns: repeat(3, 1fr); }
   .cortas.de-4 { grid-template-columns: repeat(4, 1fr); }
-  .cortas.de-6 { grid-template-columns: repeat(3, 1fr); }
+  .cortas.de-7 { grid-template-columns: repeat(4, 1fr); }
   .opciones:not(.cortas) .opcion { flex-direction: column; align-items: flex-start; padding: 22px; }
   .icono { width: 60px; }
   .cierre { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px; }
   .cierre .acciones { grid-auto-flow: column; }
-  .modelos.de-2 { grid-template-columns: 1fr 1fr; }
-  .modelos.de-2 .tarjeta { grid-template-rows: subgrid; grid-row: span 4; }
+  .modelos.de-2, .modelos.de-4, .modelos.de-5 { grid-template-columns: 1fr 1fr; }
+  .modelos.de-2 .tarjeta, .modelos.de-4 .tarjeta, .modelos.de-5 .tarjeta { grid-template-rows: subgrid; grid-row: span 4; }
   .modelos.de-1 .tarjeta { grid-template-columns: 260px minmax(0, 1fr); column-gap: 24px; padding: 22px; }
   .modelos.de-1 .marco { grid-row: 1 / 3; }
   .modelos.de-1 .acciones { grid-column: 1; grid-row: 3; }
@@ -112,7 +113,8 @@ footer { padding: 18px 16px 24px; border-top: 1px solid var(--borde); font-size:
   .pasos { margin: 26px 0 30px; }
 }
 @media (min-width: 1000px) {
-  .modelos.de-3 { grid-template-columns: repeat(3, 1fr); }
+  .modelos.de-3, .modelos.de-5 { grid-template-columns: repeat(3, 1fr); }
   .modelos.de-3 .tarjeta { grid-template-rows: subgrid; grid-row: span 4; }
 }
 @media (prefers-reduced-motion: reduce) { .opcion { transition: none; } }
+@media (max-width: 359px) { .pasos { gap: 6px; } .paso { font-size: 13px; } }
