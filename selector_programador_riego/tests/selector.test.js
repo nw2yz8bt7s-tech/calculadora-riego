@@ -258,10 +258,10 @@ test("mensaje de WhatsApp: lleva las respuestas y los modelos en todas las combi
   assert.match(S.mensaje(bt, conStock, conStock[0]), /Me interesa el Hunter BTT-201\. ¿Me confirman si es el indicado\?$/);
 });
 
-test("sin precios, promesas de stock ni garantías; con noindex, aclaración de instalación y logo idéntico", () => {
+test("sin precios, promesas de stock ni garantías; sin noindex, con aclaración de instalación y logo idéntico", () => {
   const html = leer("index.html"), datos = JSON.stringify([P.PRODUCTOS, P.RESULTADOS]);
   assert.doesNotMatch(datos + html, /\$ ?\d|precio|cuotas|en stock|garant[ií]a|oferta/i);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /noindex/i);
   assert.match(html, /No hacemos instalaciones/);
   assert.equal(leer("logo_irrigar.svg"), leer("..", "logo_irrigar.svg"));
 });

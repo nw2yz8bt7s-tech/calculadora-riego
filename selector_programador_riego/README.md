@@ -1,6 +1,6 @@
 # Selector de programador de riego
 
-Página para clientes, en versión de prueba. Con tres preguntas (canilla o riego enterrado, cantidad de zonas y manejo), y una cuarta para riego enterrado (si el equipo va en interior o exterior), recomienda programadores RainPoint, Hunter, Rain Bird y Trebo de la tienda y explica en qué se diferencian. No está publicada: lleva `noindex` hasta que Bruno apruebe publicarla. No muestra precios. Avisa qué modelos están sin stock.
+Página para clientes. Con tres preguntas (canilla o riego enterrado, cantidad de zonas y manejo), y una cuarta para riego enterrado (si el equipo va en interior o exterior), recomienda programadores RainPoint, Hunter, Rain Bird y Trebo de la tienda y explica en qué se diferencian. Bruno aprobó publicarla sin `noindex`, con los datos pendientes avisados en la página. Esta versión queda en línea cuando llega a `main`. No muestra precios. Avisa qué modelos están sin stock.
 
 Para verla, abrí `index.html` en el navegador. No necesita servidor ni instalar nada. Las fotos se cargan desde la tienda; sin internet aparece un dibujo.
 
@@ -36,7 +36,7 @@ El Rain Bird ESP-TM2 es de interior. El dato de cada modelo está en `LUGAR` (`s
 
 Los datos salen de la base de datos técnicos de Lab (export de la tienda del 19/12/2026, entregada en el PR 22). Las fotos, los faltantes de stock, la alimentación del Pro-C y el uso interior o exterior del RC2 de 6 y 8 los confirmó Bruno el 26/12/2026 en el PR 24. El nombre, el enlace, la foto y los datos del Hunter Pro-HC son los de su ficha de la tienda, pasados por Grok el 27/12/2026; los 220 V los confirmó Bruno. Los datos de los Trebo y el uso exterior del Hunter X2 (IP44, según la ficha) y del Pro-HC (según Hunter) también los pasó Grok el 27/12/2026; que los ESP-TM2 son de interior lo aclaró Bruno. Lo que la ficha no trae, la página lo dice.
 
-## Falta antes de publicar
+## Pendiente de confirmar
 
 - Confirmar con Hunter las condiciones de montaje del X2 en exterior. IP44 acredita protección contra salpicaduras; si puede recibir lluvia directa está sin verificar. Mientras tanto, la pregunta del lugar y las fichas del X2 piden consultar antes.
 - Confirmar si el Hunter Pro-C va en exterior: la ficha no lo dice. Mientras tanto no se ofrece para afuera.
@@ -45,7 +45,6 @@ Los datos salen de la base de datos técnicos de Lab (export de la tienda del 19
 - Abrir los enlaces «Ver en la tienda», ver que cada foto sea la del modelo y volver a revisar el stock.
 - Que Bruno confirme estos modelos pedidos en la ficha, que no están en la base: Hunter a pila (Nodo), Rain Bird ESP-ME3 y WPX, y un RainPoint de canilla de 4 zonas con Bluetooth o Wi-Fi. No se incluyeron.
 - Completar en la ficha: si el X-Core y el Rain Bird 1ZEHTMR tienen conexión.
-- El OK de Bruno para publicar y sacar el `noindex`.
 
 ## Cambiar un producto o una recomendación
 
