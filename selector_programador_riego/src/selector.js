@@ -8,7 +8,7 @@
     id: "riego", nombre: "Riego", titulo: "¿Qué querés automatizar?",
     opciones: [
       { id: "canilla", icono: "canilla", texto: "Una canilla de jardín", detalle: "Regás con manguera, aspersor o goteo conectado a la canilla.", corto: "Canilla", mensaje: "desde una canilla de jardín" },
-      { id: "enterrado", icono: "enterrado", texto: "Riego enterrado", detalle: "Tenés cañerías bajo tierra y electroválvulas que abren cada sector.", corto: "Enterrado", mensaje: "enterrado, con electroválvulas" }
+      { id: "enterrado", icono: "enterrado", texto: "Riego por aspersión", detalle: "Tenés cañerías bajo tierra y electroválvulas que abren cada sector.", corto: "Riego por aspersión", mensaje: "riego por aspersión, con electroválvulas" }
     ]
   };
   function zona(id, texto, mensaje) { return { id: id, texto: texto, corto: texto, mensaje: mensaje || texto }; }
@@ -34,7 +34,7 @@
   const WIFI = { id: "wifi", icono: "wifi", texto: "Con el celular, desde cualquier lugar", detalle: "Por Wi-Fi: también cuando no estás en casa. Necesita internet donde va el equipo.", corto: "Wi-Fi", mensaje: "desde el celular, por Wi-Fi" };
   const CELULAR = Object.assign({}, WIFI, { icono: "celular", texto: "Con el celular", detalle: "Por Wi-Fi o Bluetooth, desde una app.", corto: "Celular", mensaje: "desde el celular" });
 
-  // Solo para riego enterrado: hay equipos que no pueden ir afuera. Que uno pueda no quiere decir que aguante lluvia directa.
+  // Solo para riego por aspersión: hay equipos que no pueden ir afuera. Que uno pueda no quiere decir que aguante lluvia directa.
   const LUGAR = {
     id: "lugar", nombre: "Lugar", titulo: "¿Dónde va a ir el programador?",
     ayuda: "Si le va a dar la lluvia directa, consultanos antes de elegir: hay que ver las condiciones de montaje de cada modelo.",
