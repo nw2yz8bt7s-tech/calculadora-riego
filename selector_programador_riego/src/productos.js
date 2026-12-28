@@ -6,6 +6,7 @@
    HIC801W para interior: revisión de Grok del PR 25 (27/12/2026).
    Trebo (enlace, foto, zonas, alimentación e IP66) y uso exterior de X2, ESP-TM2 y Pro-HC: fichas de la tienda y Hunter,
    pasados por Grok el 27/12/2026. Bruno aclaró que los ESP-TM2 que vende Irrigar son de interior.
+   Pro-C de interior: Grok, 28/12/2026. PCM-300 y PCM-900: nombre, enlace, foto y stock de sus fichas de la tienda, leídas el 28/12/2026.
    Si la ficha no trae un dato, el texto lo dice: no se completa de memoria. */
 (function (raiz) {
   "use strict";
@@ -53,9 +54,11 @@
     "tr-on2002": "01-5a81826d8db7fa427e17919852738311-480-0.webp",
     "tr-on4004": "01-e8d22c193f1d269a3117919853240186-480-0.webp",
     "lnk2": "01-c110958e14b0dec4f417919848655070-480-0.webp",
-    "wand": "01-7c1fb2abdf0e942adf17919848430601-480-0.webp"
+    "wand": "01-7c1fb2abdf0e942adf17919848430601-480-0.webp",
+    "pcm-300": "01-f11a8d5d18cb393d6517920704559176-480-0.webp",
+    "pcm-900": "01-dd89d3b4a606d10dd317919848338390-480-0.webp"
   };
-  // Sin stock al 26/12/2026. No se actualiza solo: agregá o sacá el id cuando cambie en la tienda.
+  // Sin stock al 26/12/2026. No se actualiza solo: agregá o sacá el id cuando cambie en la tienda. Vale también para los módulos («pcm-300»).
   const SIN_STOCK = ["rp-2-bt", "rp-kit-210", "rp-kit-213"];
   // Dónde se puede colocar cada programador de riego enterrado: "interior" o "ambos" (interior y exterior). null: la ficha no
   // lo aclara o falta confirmarlo. Si la persona elige exterior, solo aparecen los "ambos": uno en null nunca se ofrece para afuera.
@@ -67,9 +70,24 @@
     "hu-x2-4": "ambos", "hu-x2-6": "ambos", "hu-x2-8": "ambos", "hu-x2-14": "ambos",
     "hu-x2w-4": "ambos", "hu-x2w-6": "ambos", "hu-x2w-8": "ambos", "hu-x2w-14": "ambos",
     "hu-prohc-6": "ambos", "hu-prohc-12": "ambos",
-    "hu-proc": null
+    "hu-proc": "interior"
   };
   const PRODUCTOS = {};
+
+  /* Módulos del Hunter Pro-C. Reglas de Hunter (hunterirrigation.com, «Pro-C - Installing Station Modules»): la base trae 4
+     zonas y 3 ranuras; el PCM-300 ocupa una; el PCM-900 y el PCM-1600 ocupan las dos de arriba y piden un PCM-300 en la primera.
+     Así se llega a 7, 10 o 13 zonas con PCM-300, a 16 con PCM-300 + PCM-900 y a 23, el máximo, con PCM-300 + PCM-1600.
+     Uno con publicado: false no se usa ni se muestra. Para sumar el PCM-1600 cuando esté en la tienda: completar nombre, slug y la foto
+     en FOTOS, y pasarlo a true. */
+  const PRO_C_BASE = { zonas: 4, ranuras: 3, maximo: 23 };
+  const MODULOS = {};
+  [{ id: "pcm-300", modelo: "PCM-300", zonas: 3, ranuras: 1, pide: null, publicado: true,
+    nombre: "Módulo de Expansión Hunter PCM-300 - 3 Estaciones para Pro-C", slug: "modulo-expansion-3-zonas-hunter-pcm-900-pro-c-401-e" },
+  { id: "pcm-900", modelo: "PCM-900", zonas: 9, ranuras: 2, pide: "pcm-300", publicado: true,
+    nombre: "Módulo de Expansión Hunter PCM-900 - 9 Estaciones para Pro-C", slug: "modulo-expansion-9-zonas-hunter-pcm-900-pro-c-401e" },
+  { id: "pcm-1600", modelo: "PCM-1600", zonas: 16, ranuras: 2, pide: "pcm-300", publicado: false, nombre: null, slug: null }].forEach(function (m) {
+    MODULOS[m.id] = Object.assign({ url: m.slug ? TIENDA + m.slug + "/" : null, foto: FOTOS[m.id] ? CDN + FOTOS[m.id] : null, sinStock: SIN_STOCK.includes(m.id) }, m);
+  });
 
   // tipo (canilla o pared) y app (ondas de conexión): arman el dibujo que aparece si la foto no carga.
   // wifi: true solo si se maneja desde el celular por Wi-Fi tal como se vende. Va en false si necesita un hub o módulo aparte,
@@ -283,18 +301,19 @@
     ojo: "Es para interior. Va con electroválvulas de 24 V de corriente alterna. No sirve para válvulas a pilas."
   });
   sumar("hu-proc", {
-    marca: "Hunter", modelo: "Pro-C ampliable", tipo: "pared", zonas: 4, zonasMax: 23, zonasTexto: "4 de base, ampliable hasta 23 con módulos", app: false, wifi: false,
+    marca: "Hunter", modelo: "Pro-C ampliable", tipo: "pared", zonas: 4, ampliable: true, zonasTexto: "4, ampliable con módulos", app: false, wifi: false,
     nombre: "Programador de Riego Hunter Pro-C 4 Estaciones Ampliable",
     slug: "programador-riego-hunter-pro-c-p2c-401-e-4-estaciones",
     sirve: "Para un riego que puede crecer: arranca con 4 zonas y suma más con módulos.",
     manejo: "En el equipo. " + SIN_DATO,
     alimentacion: "230 VAC, con salida de 24 VAC (1 A)",
-    ojo: "Los módulos se compran aparte. Escribinos y te decimos cuáles necesitás."
+    ojo: "Es para interior. Los módulos se compran aparte."
   });
 
   /* ---------- Qué se recomienda para cada combinación de respuestas ----------
      modelos: en orden. diferencia: en qué se distinguen. aviso: si no hay exactamente lo que pidió.
      exterior: lo que se recomienda si el equipo va afuera. Si falta, vale SIN_EXTERIOR.
+     sinModulos: reemplaza al resultado mientras los módulos publicados del Pro-C no alcancen para esas zonas.
      agotado: reemplaza al resultado mientras todos sus modelos estén en SIN_STOCK. Lo avisa y deriva a WhatsApp.
      Con Wi-Fi van solo modelos que se manejan por Wi-Fi tal como se venden: nunca uno solo Bluetooth ni uno que pida un módulo aparte. */
   const CUATRO_WIFI = "Los cuatro se manejan desde el celular. El Rain Bird RC2 y el Hunter Pro-HC ya son Wi-Fi, y el Pro-HC también se programa en su pantalla táctil. El Hunter X2 suma el Wi-Fi con un módulo, que en este caso viene incluido. El RainPoint no tiene pantalla";
@@ -305,6 +324,30 @@
   const SIN_EXTERIOR = { modelos: [], titulo: "Te ayudamos a elegir uno para exterior",
     aviso: "Con estas respuestas no tenemos un modelo con uso exterior confirmado. Escribinos y vemos cuál puede ir afuera. El mensaje ya está escrito." };
   const PRO_C = " El Hunter Pro-C trae 4 zonas y se amplía con módulos que se compran aparte";
+  const PRO_C_A_CONSULTAR = { modelos: ["hu-proc"], titulo: "Te ayudamos a armar el equipo para tus zonas",
+    aviso: "El Hunter Pro-C puede manejar esa cantidad de zonas, pero hay que definir con qué módulos. Escribinos por WhatsApp antes de comprarlo. El mensaje ya está escrito.",
+    diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte." };
+  // De 7 a 14 zonas hay opciones que comparten los modelos y solo cambian los módulos del Pro-C.
+  const OCHO_CLASICO = { modelos: ["hu-xcore-8", "rb-tm2-8", "hu-x2-8", "hu-prohc-12"], diferencia: CUATRO_CLASICOS + " y es de 12 estaciones.",
+    exterior: { modelos: ["hu-x2-8", "hu-prohc-12"], diferencia: DOS_AFUERA + " y es de 12 estaciones." } };
+  const DOCE_CLASICO = { modelos: ["rb-tm2-12", "hu-x2-14", "hu-prohc-12"], diferencia: "Los tres se programan en el equipo. El Rain Bird llega a 12 zonas y el Hunter X2 a 14, por si pensás agregar sectores: los dos aceptan un módulo Wi-Fi que se compra aparte. El Hunter Pro-HC llega a 12, tiene pantalla táctil y ya es Wi-Fi.",
+    exterior: { modelos: ["hu-x2-14", "hu-prohc-12"], diferencia: DOS_AFUERA + ". El X2 llega a 14 zonas y el Pro-HC, a 12." } };
+  const CATORCE_CLASICO = { modelos: ["hu-x2-14"], diferencia: "Se programa en el equipo y cubre hasta 14 zonas. Si más adelante querés usar el celular, le sumás el módulo Wi-Fi.",
+    exterior: { modelos: ["hu-x2-14"], diferencia: "Puede ir en el exterior, se programa en el equipo y cubre hasta 14 zonas. Si más adelante querés usar el celular, le sumás el módulo Wi-Fi." } };
+  const OCHO_WIFI = { modelos: ["rb-rc2-8", "hu-x2w-8", "hu-prohc-12", "rp-hic801"], diferencia: CUATRO_WIFI + " y también se maneja por voz con Alexa y Google Home. El Pro-HC es de 12 estaciones, por si pensás agregar sectores.",
+    exterior: { modelos: ["rb-rc2-8", "hu-x2w-8", "hu-prohc-12"], diferencia: TRES_AFUERA + " y es de 12 estaciones, por si pensás agregar sectores." } };
+  const DOCE_WIFI = { modelos: ["hu-x2w-14", "hu-prohc-12"], diferencia: "El Hunter X2 trae el módulo Wi-Fi incluido y llega a 14 zonas. El Hunter Pro-HC ya es Wi-Fi, llega a 12 y también se programa en su pantalla táctil.",
+    exterior: { modelos: ["hu-x2w-14", "hu-prohc-12"], diferencia: "Los dos pueden ir en el exterior y se manejan desde el celular. El Hunter X2 trae el módulo Wi-Fi incluido y llega a 14 zonas. El Hunter Pro-HC ya es Wi-Fi, llega a 12 y también se programa en su pantalla táctil." } };
+  const CATORCE_WIFI = { modelos: ["hu-x2w-14"], diferencia: "Es el modelo que cubre hasta 14 zonas con el módulo Wi-Fi incluido.",
+    exterior: { modelos: ["hu-x2w-14"], diferencia: "Puede ir en el exterior y cubre hasta 14 zonas con el módulo Wi-Fi incluido." } };
+  // Suma el Pro-C al final, solo para interior: «exterior» queda como estaba.
+  // Si los módulos publicados no alcanzan, diferenciaSinProC vuelve al texto de los otros equipos y sinModulos deriva a WhatsApp cuando no queda ninguno.
+  function conProC(r, extra) {
+    const intro = r.modelos.length === 1 ? "Los dos se programan en el equipo. El Hunter X2 cubre hasta 14 zonas tal como viene. Si más adelante querés usar el celular, le sumás el módulo Wi-Fi."
+      : r.diferencia.replace(/^Los tres se programan/, "Todos se programan");
+    const diferencia = intro + PRO_C + extra;
+    return Object.assign({}, r, { modelos: r.modelos.concat("hu-proc"), diferencia: diferencia, diferenciaSinProC: r.diferencia, sinModulos: PRO_C_A_CONSULTAR });
+  }
   const RESULTADOS = {
     "canilla/1/clasico": { modelos: ["rp-itv112", "rb-1zeh", "tr-on1001"], diferencia: "La diferencia está en el agua que necesitan. El RainPoint funciona desde 5 litros por minuto; el Rain Bird, desde 19. Si vas a regar con poco caudal, elegí el RainPoint. Del Trebo todavía no confirmamos cuánta agua necesita: si tu canilla tira poco, escribinos antes de elegirlo." },
     "canilla/1/bluetooth": { modelos: ["hu-btt101", "rp-157"], diferencia: "Los dos se programan con el celular cerca de la canilla. El Hunter ya trae las pilas. El RainPoint se puede pasar a Wi-Fi más adelante si le sumás el hub." },
@@ -320,30 +363,39 @@
     "canilla/mas": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Los programadores para canilla llegan a 4 zonas. Contanos qué querés regar y vemos cómo resolverlo. El mensaje ya está escrito." },
     "enterrado/4/clasico": { modelos: ["hu-xcore-4", "rb-tm2-4", "hu-x2-4", "hu-prohc-6", "hu-proc"], diferencia: CUATRO_CLASICOS + " y es de 6 estaciones." + PRO_C + ".",
       exterior: { modelos: ["hu-x2-4", "hu-prohc-6"], diferencia: DOS_AFUERA + " y es de 6 estaciones." } },
-    "enterrado/6/clasico": { modelos: ["hu-xcore-6", "rb-tm2-6", "hu-x2-6", "hu-prohc-6", "hu-proc"], diferencia: CUATRO_CLASICOS + "." + PRO_C + ": para 5 o 6 necesita uno.",
+    "enterrado/6/clasico": { modelos: ["hu-xcore-6", "rb-tm2-6", "hu-x2-6", "hu-prohc-6", "hu-proc"], diferencia: CUATRO_CLASICOS + "." + PRO_C + ": para 5 o 6 zonas necesita uno, y te mostramos cuál.",
+      diferenciaSinProC: CUATRO_CLASICOS + ".", sinModulos: PRO_C_A_CONSULTAR,
       exterior: { modelos: ["hu-x2-6", "hu-prohc-6"], diferencia: DOS_AFUERA + "." } },
-    "enterrado/8/clasico": { modelos: ["hu-xcore-8", "rb-tm2-8", "hu-x2-8", "hu-prohc-12"], diferencia: CUATRO_CLASICOS + " y es de 12 estaciones.",
-      exterior: { modelos: ["hu-x2-8", "hu-prohc-12"], diferencia: DOS_AFUERA + " y es de 12 estaciones." } },
-    "enterrado/12/clasico": { modelos: ["rb-tm2-12", "hu-x2-14", "hu-prohc-12"], diferencia: "Los tres se programan en el equipo. El Rain Bird llega a 12 zonas y el Hunter X2 a 14, por si pensás agregar sectores: los dos aceptan un módulo Wi-Fi que se compra aparte. El Hunter Pro-HC llega a 12, tiene pantalla táctil y ya es Wi-Fi.",
-      exterior: { modelos: ["hu-x2-14", "hu-prohc-12"], diferencia: DOS_AFUERA + ". El X2 llega a 14 zonas y el Pro-HC, a 12." } },
-    "enterrado/14/clasico": { modelos: ["hu-x2-14"], diferencia: "Se programa en el equipo y cubre hasta 14 zonas. Si más adelante querés usar el celular, le sumás el módulo Wi-Fi.",
-      exterior: { modelos: ["hu-x2-14"], diferencia: "Puede ir en el exterior, se programa en el equipo y cubre hasta 14 zonas. Si más adelante querés usar el celular, le sumás el módulo Wi-Fi." } },
-    "enterrado/23/clasico": { modelos: ["hu-proc"], diferencia: "Es ampliable: la cantidad de zonas depende de los módulos que le agregues. Contanos cuántas tenés y armamos la lista." },
+    "enterrado/solo-7/clasico": conProC(OCHO_CLASICO, ": para 7 zonas necesita uno, y te mostramos cuál."),
+    "enterrado/solo-8/clasico": conProC(OCHO_CLASICO, ": para 8 zonas necesita dos, y te mostramos cuáles."),
+    "enterrado/9-o-10/clasico": conProC(DOCE_CLASICO, ": para 9 o 10 zonas necesita dos, y te mostramos cuáles."),
+    "enterrado/11-o-12/clasico": conProC(DOCE_CLASICO, ": para 11 o 12 zonas necesita tres, y te mostramos cuáles."),
+    "enterrado/solo-13/clasico": conProC(CATORCE_CLASICO, ": para 13 zonas necesita tres, y te mostramos cuáles."),
+    "enterrado/solo-14/clasico": conProC(CATORCE_CLASICO, ": para 14 zonas necesita dos, y te mostramos cuáles."),
+    "enterrado/16/clasico": { modelos: ["hu-proc"], diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís 15 o 16 zonas.",
+      sinModulos: PRO_C_A_CONSULTAR,
+      agotado: { modelos: ["hu-proc"], titulo: "Hoy no tenemos todo lo que necesitás", aviso: "El Hunter Pro-C con sus módulos va con tu riego, pero falta stock de alguna de las partes. Consultanos por WhatsApp cuándo vuelve antes de comprar el resto.",
+        diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís 15 o 16 zonas." } },
+    "enterrado/17-a-23/clasico": { modelos: ["hu-proc"], diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís hasta 23 zonas, el máximo del equipo.",
+      sinModulos: PRO_C_A_CONSULTAR,
+      agotado: { modelos: ["hu-proc"], titulo: "Hoy no tenemos todo lo que necesitás", aviso: "El Hunter Pro-C con sus módulos va con tu riego, pero falta stock de alguna de las partes. Consultanos por WhatsApp cuándo vuelve antes de comprar el resto.",
+        diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís hasta 23 zonas, el máximo del equipo." } },
     "enterrado/4/wifi": { modelos: ["rb-rc2-4", "hu-x2w-4", "hu-prohc-6", "rp-hic801"], diferencia: CUATRO_WIFI + " y es de 8 zonas: te quedan libres para agregar sectores.",
       exterior: { modelos: ["rb-rc2-8", "hu-x2w-4", "hu-prohc-6"], diferencia: TRES_AFUERA + " y es de 6 estaciones. El RC2 es de 8: te quedan zonas libres para agregar sectores." } },
     "enterrado/6/wifi": { modelos: ["rb-rc2-6", "hu-x2w-6", "hu-prohc-6", "rp-hic801"], diferencia: CUATRO_WIFI + " y es de 8 zonas: te quedan libres para agregar sectores.",
       exterior: { modelos: ["rb-rc2-8", "hu-x2w-6", "hu-prohc-6"], diferencia: TRES_AFUERA + ". El RC2 es de 8 zonas: te quedan libres para agregar sectores." } },
-    "enterrado/8/wifi": { modelos: ["rb-rc2-8", "hu-x2w-8", "hu-prohc-12", "rp-hic801"], diferencia: CUATRO_WIFI + " y también se maneja por voz con Alexa y Google Home. El Pro-HC es de 12 estaciones, por si pensás agregar sectores.",
-      exterior: { modelos: ["rb-rc2-8", "hu-x2w-8", "hu-prohc-12"], diferencia: TRES_AFUERA + " y es de 12 estaciones, por si pensás agregar sectores." } },
-    "enterrado/12/wifi": { modelos: ["hu-x2w-14", "hu-prohc-12"], diferencia: "El Hunter X2 trae el módulo Wi-Fi incluido y llega a 14 zonas. El Hunter Pro-HC ya es Wi-Fi, llega a 12 y también se programa en su pantalla táctil.",
-      exterior: { modelos: ["hu-x2w-14", "hu-prohc-12"], diferencia: "Los dos pueden ir en el exterior y se manejan desde el celular. El Hunter X2 trae el módulo Wi-Fi incluido y llega a 14 zonas. El Hunter Pro-HC ya es Wi-Fi, llega a 12 y también se programa en su pantalla táctil." } },
-    "enterrado/14/wifi": { modelos: ["hu-x2w-14"], diferencia: "Es el modelo que cubre 13 o 14 zonas con el módulo Wi-Fi incluido.",
-      exterior: { modelos: ["hu-x2w-14"], diferencia: "Puede ir en el exterior y cubre 13 o 14 zonas con el módulo Wi-Fi incluido." } },
-    "enterrado/23/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 15 a 23 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Contanos cuántas tenés. El mensaje ya está escrito." },
+    "enterrado/solo-7/wifi": OCHO_WIFI,
+    "enterrado/solo-8/wifi": OCHO_WIFI,
+    "enterrado/9-o-10/wifi": DOCE_WIFI,
+    "enterrado/11-o-12/wifi": DOCE_WIFI,
+    "enterrado/solo-13/wifi": CATORCE_WIFI,
+    "enterrado/solo-14/wifi": CATORCE_WIFI,
+    "enterrado/16/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 15 o 16 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Escribinos por WhatsApp. El mensaje ya está escrito." },
+    "enterrado/17-a-23/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 17 a 23 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Contanos cuántas tenés. El mensaje ya está escrito." },
     "enterrado/24-o-mas": { modelos: [], titulo: "Tu riego necesita un proyecto a medida", aviso: "Para más de 23 zonas armamos el proyecto a medida: escribinos. El mensaje ya está escrito." }
   };
 
-  const api = { WHATSAPP: "5492254595590", PRODUCTOS: PRODUCTOS, RESULTADOS: RESULTADOS, SIN_EXTERIOR: SIN_EXTERIOR };
+  const api = { WHATSAPP: "5492254595590", PRODUCTOS: PRODUCTOS, PRO_C_BASE: PRO_C_BASE, MODULOS: MODULOS, RESULTADOS: RESULTADOS, SIN_EXTERIOR: SIN_EXTERIOR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Productos = api;
 })(this);

@@ -26,6 +26,13 @@
     return e;
   }
 
+  // Igual que crear, pero «1 × PCM-300» no se parte entre dos renglones.
+  function crearEntero(etiqueta, clase, texto) {
+    const e = crear(etiqueta, clase);
+    e.append(...texto.split(/((?:\d+ × )?PCM-\d+)/).filter(Boolean).map((t) => (/PCM-\d+$/.test(t) ? crear("span", "entero", t) : t)));
+    return e;
+  }
+
   function svg(caja, dibujo, clase) {
     const t = document.createElement("template");
     t.innerHTML = '<svg class="' + clase + '" viewBox="0 0 ' + caja + '" aria-hidden="true">' + dibujo + "</svg>";
@@ -70,6 +77,24 @@
     return img;
   }
 
+  // Los módulos que hay que sumarle al Pro-C: cantidad, foto y enlace de cada uno.
+  function listaModulos(p) {
+    const caja = crear("div", "modulos"), ul = crear("ul");
+    caja.append(crear("p", "modulos-titulo", "Módulos que necesitás"), ul);
+    p.modulos.forEach(({ modulo: m, cantidad: n }) => {
+      const li = crear("li"), a = crear("a", "modulo"), texto = crear("span", "modulo-texto");
+      a.href = m.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      texto.append(crear("strong", "", n + " × " + m.modelo), " ", crear("span", "", "Suma " + m.zonas + " zonas" + (n > 1 ? " cada uno" : "")), " ",
+        m.sinStock ? crear("span", "modulo-falta", "Sin stock por ahora") : crear("span", "modulo-ver", "Ver en la tienda"));
+      a.append(imagen(m.foto, "", 64, (img) => img.remove()), texto);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    return caja;
+  }
+
   function tarjeta(p, estado, productos) {
     const li = crear("li", "tarjeta"), cabeza = crear("div", "cabeza"), marco = crear("div", "marco"), nombre = p.marca + " " + p.modelo;
     if (p.foto) marco.appendChild(imagen(p.foto, p.nombre, 480, (img) => {
@@ -80,21 +105,23 @@
       marco.classList.add("sin-foto");
       marco.appendChild(dibujar(p));
     }
-    const h = crear("h2", "", p.modelo);
+    const h = crearEntero("h2", "", p.modelo);
     h.prepend(crear("span", "marca", p.marca + " "));
-    if (p.sinStock) cabeza.appendChild(crear("p", "sin-stock", "Sin stock por ahora"));
+    if (p.sinStock) cabeza.appendChild(crear("p", "sin-stock", p.faltan && p.faltan.length && !p.baseSinStock ? "Sin stock de " + p.faltan.join(" y ") : "Sin stock por ahora"));
     cabeza.append(h, crear("p", "sirve", p.sirve));
     const dl = crear("dl", "ficha");
     [["Zonas", p.zonasTexto || (p.zonas === 1 ? "1" : p.tipo === "canilla" ? p.zonas + " independientes" : "Hasta " + p.zonas)], ["Se maneja", p.manejo], ["Alimentación", p.alimentacion], ["A tener en cuenta", p.ojo]].forEach(([k, v]) => {
       const fila = crear("div");
-      fila.append(crear("dt", "", k), crear("dd", "", v));
+      fila.append(crear("dt", "", k), crearEntero("dd", "", v));
       dl.appendChild(fila);
     });
     const acciones = crear("div", "acciones");
-    // Sin stock, lo principal es consultar.
-    const ver = p.url && boton("Ver en la tienda", p.url, p.sinStock ? "ver sec" : "ver", nombre);
-    const consultar = boton(p.sinStock ? "Consultar disponibilidad" : "Consultar por WhatsApp", S.enlace(P.WHATSAPP, S.mensaje(estado, productos, p)), p.sinStock || !p.url ? "wa" : "wa sec", nombre + (p.sinStock ? ", por WhatsApp" : ""));
-    acciones.append(...(p.sinStock ? [consultar, ver] : [ver, consultar]).filter(Boolean));
+    // Sin stock, o si falta definir los módulos, lo principal es consultar.
+    const antes = p.sinStock || p.aConsultar;
+    const ver = p.url && boton(p.modulos ? "Ver el Pro-C en la tienda" : "Ver en la tienda", p.url, antes ? "ver sec" : "ver", p.modulos ? "" : nombre);
+    const consultar = boton(p.sinStock ? "Consultar disponibilidad" : "Consultar por WhatsApp", S.enlace(P.WHATSAPP, S.mensaje(estado, productos, p)), antes || !p.url ? "wa" : "wa sec", nombre + (p.sinStock ? ", por WhatsApp" : ""));
+    acciones.append(...(antes ? [consultar, ver] : [ver, consultar]).filter(Boolean));
+    if (p.modulos) acciones.prepend(listaModulos(p));
     if (p.extra) {
       const extra = boton(p.extra.texto, p.extra.url, "texto");
       extra.prepend(imagen(p.extra.foto, "", 56, (img) => img.remove()));
