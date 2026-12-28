@@ -1,6 +1,6 @@
 # Selector de programador de riego
 
-Página para clientes. Con tres preguntas (canilla o riego enterrado, cantidad de zonas y manejo), y una cuarta para riego enterrado (si el equipo va en interior o exterior), recomienda programadores RainPoint, Hunter, Rain Bird y Trebo de la tienda y explica en qué se diferencian. Bruno aprobó publicarla sin `noindex`, con los datos pendientes avisados en la página. Esta versión queda en línea cuando llega a `main`. No muestra precios. Avisa qué modelos están sin stock.
+Página para clientes. Con tres preguntas (canilla o riego por aspersión, cantidad de zonas y manejo), y una cuarta para riego por aspersión (si el equipo va en interior o exterior), recomienda programadores RainPoint, Hunter, Rain Bird y Trebo de la tienda y explica en qué se diferencian. Bruno aprobó publicarla sin `noindex`, con los datos pendientes avisados en la página. Esta versión queda en línea cuando llega a `main`. No muestra precios. Avisa qué modelos están sin stock.
 
 Para verla, abrí `index.html` en el navegador. No necesita servidor ni instalar nada. Las fotos se cargan desde la tienda; sin internet aparece un dibujo.
 
@@ -12,14 +12,14 @@ Para verla, abrí `index.html` en el navegador. No necesita servidor ni instalar
 | Canilla | 2 | RainPoint 2 zonas con pantalla, Trebo ON2002 | Bluetooth: Hunter BTT-201, RainPoint 2 zonas. Wi-Fi: kits RainPoint HTV210B y HTV213FRF con hub (hoy sin stock: lo avisa y deriva a WhatsApp) |
 | Canilla | 3 o 4 | RainPoint ITV405, Trebo ON4004 | No hay modelo: lo explica y deriva a WhatsApp |
 | Canilla | Más de 4 | WhatsApp | WhatsApp |
-| Enterrado | 1 a 4, 5 o 6, 7, 8 | Hunter X-Core, Rain Bird ESP-TM2 y Hunter X2 de 4, 6 u 8, Hunter Pro-HC (de 6 hasta 6 zonas, de 12 para 7 u 8) y Hunter Pro-C con los módulos justos | Rain Bird RC2 y Hunter X2 + WAND de 4, 6 u 8, Hunter Pro-HC (igual que en el equipo) y RainPoint HIC801W de 8 |
-| Enterrado | 9 o 10, 11 o 12 | Rain Bird ESP-TM2 de 12, Hunter X2 de 14, Hunter Pro-HC de 12 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND, Hunter Pro-HC de 12 |
-| Enterrado | 13, 14 | Hunter X2 de 14 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND |
-| Enterrado | 15 o 16 | Hunter Pro-C + 1 × PCM-300 + 1 × PCM-900 | WhatsApp |
-| Enterrado | 17 a 23 | Hunter Pro-C, con aviso para definir los módulos por WhatsApp | WhatsApp |
-| Enterrado | 24 o más | WhatsApp, sin recomendar ningún equipo | WhatsApp, sin recomendar ningún equipo |
+| Riego por aspersión | 1 a 4, 5 o 6, 7, 8 | Hunter X-Core, Rain Bird ESP-TM2 y Hunter X2 de 4, 6 u 8, Hunter Pro-HC (de 6 hasta 6 zonas, de 12 para 7 u 8) y Hunter Pro-C con los módulos justos | Rain Bird RC2 y Hunter X2 + WAND de 4, 6 u 8, Hunter Pro-HC (igual que en el equipo) y RainPoint HIC801W de 8 |
+| Riego por aspersión | 9 o 10, 11 o 12 | Rain Bird ESP-TM2 de 12, Hunter X2 de 14, Hunter Pro-HC de 12 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND, Hunter Pro-HC de 12 |
+| Riego por aspersión | 13, 14 | Hunter X2 de 14 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND |
+| Riego por aspersión | 15 o 16 | Hunter Pro-C + 1 × PCM-300 + 1 × PCM-900 | WhatsApp |
+| Riego por aspersión | 17 a 23 | Hunter Pro-C, con aviso para definir los módulos por WhatsApp | WhatsApp |
+| Riego por aspersión | 24 o más | WhatsApp, sin recomendar ningún equipo | WhatsApp, sin recomendar ningún equipo |
 
-La tabla de riego enterrado vale para interior. **En exterior** aparece solo lo que tiene uso exterior confirmado:
+La tabla de riego por aspersión vale para interior. **En exterior** aparece solo lo que tiene uso exterior confirmado:
 
 | Zonas | En el equipo | Con el celular |
 |---|---|---|
@@ -31,9 +31,9 @@ La tabla de riego enterrado vale para interior. **En exterior** aparece solo lo 
 
 Con 24 zonas o más no se pregunta el manejo ni el lugar: deriva directo a WhatsApp.
 
-La pregunta de zonas de riego enterrado tiene 11 opciones. Ninguna mezcla cantidades que lleven distintos módulos del Pro-C, salvo «17 a 23», que se define por WhatsApp.
+La pregunta de zonas de riego por aspersión tiene 11 opciones. Ninguna mezcla cantidades que lleven distintos módulos del Pro-C, salvo «17 a 23», que se define por WhatsApp.
 
-Los enlaces viejos de las opciones que se separaron abren la pregunta de zonas, con lo que siga en la dirección: «7 u 8» (`#enterrado/8`), «9 a 12» (`#enterrado/12`), «13 o 14» (`#enterrado/14`), «15 a 23» (`#enterrado/23`) y «Más de 14» (`#enterrado/mas`). Por eso `8`, `12`, `14`, `23` y `mas` no se vuelven a usar como id en riego enterrado.
+Los enlaces viejos de las opciones que se separaron abren la pregunta de zonas, con lo que siga en la dirección: «7 u 8» (`#enterrado/8`), «9 a 12» (`#enterrado/12`), «13 o 14» (`#enterrado/14`), «15 a 23» (`#enterrado/23`) y «Más de 14» (`#enterrado/mas`). Por eso `8`, `12`, `14`, `23` y `mas` no se vuelven a usar como id en riego por aspersión. Los enlaces compartidos siguen usando `#enterrado/...`: esa clave interna no cambia.
 
 ## Módulos del Hunter Pro-C
 

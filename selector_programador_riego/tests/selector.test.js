@@ -104,7 +104,7 @@ test("Wi-Fi: cada producto lo declara con true o false y solo lo tienen los que 
   assert.deepEqual(productos.filter((p) => p.wifi).map((p) => p.id).sort(), CON_WIFI);
 });
 
-test("son 3 preguntas para canilla, 4 para enterrado y todos los productos se recomiendan alguna vez", () => {
+test("son 3 preguntas para canilla, 4 para riego por aspersión y todos los productos se recomiendan alguna vez", () => {
   assert.ok(FINALES.every((c) => c.split("/").length <= (c.startsWith("canilla") ? 3 : 4)));
   assert.deepEqual([...new Set(FINALES.flatMap((c) => S.recomendar(c, P).productos.map((p) => p.id)))].sort(), Object.keys(P.PRODUCTOS).sort());
   assert.deepEqual([...new Set(Object.values(P.PRODUCTOS).map((p) => p.marca))].sort(), ["Hunter", "Rain Bird", "RainPoint", "Trebo"]);
@@ -275,14 +275,14 @@ test("Pro-C: si un módulo no tiene stock, lo avisa y deriva a WhatsApp", () => 
   assert.match(s.aviso, /WhatsApp/);
 });
 
-// Qué opciones de riego enterrado incluyen esa cantidad, leyendo el texto que ve el cliente («1 a 4», «7», «24 o más»).
+// Qué opciones de riego por aspersión incluyen esa cantidad, leyendo el texto que ve el cliente («1 a 4», «7», «24 o más»).
 const opcionesPara = (n) => S.siguiente(["enterrado"]).opciones.filter((o) => {
   const [desde, hasta = /más/.test(o.texto) ? Infinity : desde] = o.texto.match(/\d+/g).map(Number);
   return n >= desde && n <= hasta;
 }).map((o) => o.id);
 const finalesPara = (n) => FINALES.filter((c) => c.startsWith("enterrado/" + opcionesPara(n)[0] + "/") || c === "enterrado/" + opcionesPara(n)[0]);
 
-test("zonas de riego enterrado: cada cantidad entra en una sola opción", () => {
+test("zonas de riego por aspersión: cada cantidad entra en una sola opción", () => {
   for (let n = 1; n <= 60; n++) assert.equal(opcionesPara(n).length, 1, n + " zonas");
   assert.deepEqual(S.siguiente(["enterrado"]).opciones.map((o) => o.texto), ["1 a 4", "5 o 6", "7", "8", "9 o 10", "11 o 12", "13", "14", "15 o 16", "17 a 23", "24 o más"]);
   assert.deepEqual([7, 8, 10, 11, 13, 14, 15, 16, 17, 23, 24].map((n) => opcionesPara(n)[0]), ["solo-7", "solo-8", "9-o-10", "11-o-12", "solo-13", "solo-14", "16", "16", "17-a-23", "17-a-23", "24-o-mas"]);
@@ -343,6 +343,22 @@ test("la dirección inválida se corta en la última respuesta buena", () => {
     ["#canilla/2/wifi/otra", "canilla/2/wifi"], ["#canilla/2/wifi/exterior", "canilla/2/wifi"], ["#enterrado/6/wifi/zeta", "enterrado/6/wifi"], ["#enterrado/16/wifi/exterior", "enterrado/16/wifi"], ["#enterrado/24-o-mas/clasico/interior", "enterrado/24-o-mas"], ["#constructor", ""], ["#canilla/__proto__", "canilla"]]) {
     assert.equal(S.leer(hash).clave, clave, hash);
   }
+});
+
+test("el cliente ve «Riego por aspersión» y los enlaces #enterrado siguen andando", () => {
+  const opcion = S.siguiente([]).opciones.find((o) => o.id === "enterrado");
+  assert.equal(opcion.texto, "Riego por aspersión");
+  assert.equal(opcion.corto, "Riego por aspersión");
+  assert.equal(opcion.mensaje, "riego por aspersión, con electroválvulas");
+  assert.equal(S.leer("#enterrado").clave, "enterrado");
+  assert.equal(S.leer("#enterrado/6/clasico/interior").clave, "enterrado/6/clasico/interior");
+  const estado = S.leer("#enterrado/6/clasico/interior"), r = S.recomendar(estado.clave, P);
+  assert.match(S.mensaje(estado, r.productos), /Riego: riego por aspersión, con electroválvulas/);
+  assert.doesNotMatch(S.mensaje(estado, r.productos), /enterrado/i);
+  const visibles = [leer("index.html"), leer("README.md"), ...Object.values(P.PRODUCTOS).map((p) => p.sirve)].join("\n");
+  assert.doesNotMatch(visibles, /riego enterrado|Riego enterrado|\bEnterrado\b/);
+  assert.match(leer("index.html"), /riego por aspersión/);
+  assert.ok(Object.values(P.PRODUCTOS).some((p) => /riego por aspersión/.test(p.sirve)));
 });
 
 test("mensaje de WhatsApp: lleva las respuestas y los modelos en todas las combinaciones", () => {

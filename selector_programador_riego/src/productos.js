@@ -60,7 +60,7 @@
   };
   // Sin stock al 26/12/2026. No se actualiza solo: agregá o sacá el id cuando cambie en la tienda. Vale también para los módulos («pcm-300»).
   const SIN_STOCK = ["rp-2-bt", "rp-kit-210", "rp-kit-213"];
-  // Dónde se puede colocar cada programador de riego enterrado: "interior" o "ambos" (interior y exterior). null: la ficha no
+  // Dónde se puede colocar cada programador de riego por aspersión: "interior" o "ambos" (interior y exterior). null: la ficha no
   // lo aclara o falta confirmarlo. Si la persona elige exterior, solo aparecen los "ambos": uno en null nunca se ofrece para afuera.
   const LUGAR = {
     "hu-xcore-4": "interior", "hu-xcore-6": "interior", "hu-xcore-8": "interior",
@@ -222,13 +222,13 @@
     });
   });
 
-  /* ---------- Para riego enterrado: una ficha por cantidad de estaciones ---------- */
+  /* ---------- Para riego por aspersión: una ficha por cantidad de estaciones ---------- */
   [4, 6, 8].forEach(function (n) {
     sumar("hu-xcore-" + n, {
       marca: "Hunter", modelo: "X-Core de " + n + " estaciones", tipo: "pared", zonas: n, app: false, wifi: false,
       nombre: "Programador de Riego Hunter X-Core XC-" + n + "01i-ARG - " + n + " Estaciones, 220 V",
       slug: "programador-de-riego-hunter-automatico-xcore-" + n + "-estaciones",
-      sirve: "Para automatizar el riego enterrado con un equipo de programación clásica.",
+      sirve: "Para automatizar el riego por aspersión con un equipo de programación clásica.",
       manejo: "En el equipo. " + SIN_DATO,
       alimentacion: "220 V, con transformador externo",
       ojo: "Es para interior. Le podés conectar un sensor de lluvia compatible."
@@ -237,7 +237,7 @@
       marca: "Rain Bird", modelo: "RC2 de " + n + " estaciones", tipo: "pared", zonas: n, app: true, wifi: true,
       nombre: "Programador de Riego Wi-Fi Rain Bird RC2 - " + n + " Estaciones",
       slug: "programador-riego-wi-fi-rain-bird-rc2-" + n + "-estaciones",
-      sirve: "Para manejar el riego enterrado desde el celular con un equipo que ya es Wi-Fi.",
+      sirve: "Para manejar el riego por aspersión desde el celular con un equipo que ya es Wi-Fi.",
       manejo: "Desde el celular por Wi-Fi",
       alimentacion: "220 V (la ficha indica 230 V ±10%)",
       ojo: n === 8 ? "Este modelo sirve para interior y exterior." : "Este modelo es para interior."
@@ -274,7 +274,7 @@
       marca: "Hunter", modelo: "X2 de " + n + " estaciones + WAND", tipo: "pared", zonas: n, app: true, wifi: true,
       nombre: "Programador de Riego Hunter X2 X2-" + n + "01 - " + n + " Estaciones + Módulo Wi-Fi WAND (Incluido)",
       slug: "programador-de-riego-hunter-x2-x2-" + n + "01-" + n + "-estaciones-modulo-wi-fi-wand-incluido-" + X2_WAND[n],
-      sirve: "Para manejar el riego enterrado desde el celular, con el módulo Wi-Fi ya incluido.",
+      sirve: "Para manejar el riego por aspersión desde el celular, con el módulo Wi-Fi ya incluido.",
       manejo: "Desde el celular por Wi-Fi, con el módulo WAND incluido",
       alimentacion: "220 V",
       ojo: X2_LUGAR + " El programador y el módulo Wi-Fi vienen juntos: no hay que comprar nada aparte para conectarlo."
