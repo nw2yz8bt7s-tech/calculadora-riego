@@ -16,7 +16,8 @@ Para verla, abrí `index.html` en el navegador. No necesita servidor ni instalar
 | Riego por aspersión | 9 o 10, 11 o 12 | Rain Bird ESP-TM2 de 12, Hunter X2 de 14, Hunter Pro-HC de 12 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND, Hunter Pro-HC de 12 |
 | Riego por aspersión | 13, 14 | Hunter X2 de 14 y Hunter Pro-C con los módulos justos | Hunter X2 de 14 + WAND |
 | Riego por aspersión | 15 o 16 | Hunter Pro-C + 1 × PCM-300 + 1 × PCM-900 | WhatsApp |
-| Riego por aspersión | 17 a 23 | Hunter Pro-C, con aviso para definir los módulos por WhatsApp | WhatsApp |
+| Riego por aspersión | 17 a 20 | Hunter Pro-C + 1 × PCM-1600 | WhatsApp |
+| Riego por aspersión | 21 a 23 | Hunter Pro-C + 1 × PCM-300 + 1 × PCM-1600 | WhatsApp |
 | Riego por aspersión | 24 o más | WhatsApp, sin recomendar ningún equipo | WhatsApp, sin recomendar ningún equipo |
 
 La tabla de riego por aspersión vale para interior. **En exterior** aparece solo lo que tiene uso exterior confirmado:
@@ -31,9 +32,9 @@ La tabla de riego por aspersión vale para interior. **En exterior** aparece sol
 
 Con 24 zonas o más no se pregunta el manejo ni el lugar: deriva directo a WhatsApp.
 
-La pregunta de zonas de riego por aspersión tiene 11 opciones. Ninguna mezcla cantidades que lleven distintos módulos del Pro-C, salvo «17 a 23», que se define por WhatsApp.
+La pregunta de zonas de riego por aspersión tiene 12 opciones. Ninguna mezcla cantidades que lleven distintos módulos del Pro-C.
 
-Los enlaces viejos de las opciones que se separaron abren la pregunta de zonas, con lo que siga en la dirección: «7 u 8» (`#enterrado/8`), «9 a 12» (`#enterrado/12`), «13 o 14» (`#enterrado/14`), «15 a 23» (`#enterrado/23`) y «Más de 14» (`#enterrado/mas`). Por eso `8`, `12`, `14`, `23` y `mas` no se vuelven a usar como id en riego por aspersión. Los enlaces compartidos siguen usando `#enterrado/...`: esa clave interna no cambia.
+Los enlaces viejos de las opciones que se separaron abren la pregunta de zonas, con lo que siga en la dirección: «7 u 8» (`#enterrado/8`), «9 a 12» (`#enterrado/12`), «13 o 14» (`#enterrado/14`), «15 a 23» (`#enterrado/23`), «17 a 23» (`#enterrado/17-a-23`) y «Más de 14» (`#enterrado/mas`). Por eso `8`, `12`, `14`, `23`, `17-a-23` y `mas` no se vuelven a usar como id en riego por aspersión. Los enlaces compartidos siguen usando `#enterrado/...`: esa clave interna no cambia.
 
 ## Módulos del Hunter Pro-C
 
@@ -46,19 +47,18 @@ El Pro-C es de interior. La base trae 4 zonas y 3 ranuras, y `modulosPara` (`src
 | 8 a 10 | 2 × PCM-300 |
 | 11 a 13 | 3 × PCM-300 |
 | 14 a 16 | 1 × PCM-300 + 1 × PCM-900 |
-| 17 a 23 | 1 × PCM-300 + 1 × PCM-1600 (todavía no se muestra) |
+| 17 a 20 | 1 × PCM-1600 |
+| 21 a 23 | 1 × PCM-300 + 1 × PCM-1600 |
 
-El PCM-300 ocupa una ranura. El PCM-900 y el PCM-1600 ocupan dos y piden un PCM-300 en la primera. El máximo es 23 zonas. De 7 a 14 zonas el Pro-C va al final, después de los equipos que llegan sin módulos. Se ofrece solo para interior y con manejo en el equipo.
+El PCM-300 ocupa una ranura. El PCM-900 ocupa las dos de arriba y pide un PCM-300 en la primera. El PCM-1600 suma 16 zonas y ocupa las dos ranuras de arriba; para llegar a 23 zonas va con un PCM-300 en la primera. Es compatible con Pro-C PC-400 fabricados desde febrero de 2020, P2C-400 o HPC. El máximo es 23 zonas. De 7 a 14 zonas el Pro-C va al final, después de los equipos que llegan sin módulos. Se ofrece solo para interior y con manejo en el equipo.
 
-Si los módulos publicados no alcanzan para esas zonas, el Pro-C no se muestra como base de 4. Si quedan otros equipos, se recomiendan esos. Si el Pro-C era el único, deriva a WhatsApp igual que «17 a 23».
+Si los módulos publicados no alcanzan para esas zonas, el Pro-C no se muestra como base de 4. Si quedan otros equipos, se recomiendan esos. Si el Pro-C era el único, deriva a WhatsApp.
 
-**Para sumar el PCM-1600** cuando esté en la tienda, en `src/productos.js`: completar su `nombre` y su `slug` en `MODULOS`, agregar la foto en `FOTOS` como `"pcm-1600"` y pasar `publicado` a `true`. Con eso, «17 a 23» lo recomienda solo. Después hay que actualizar los tests que controlan que no aparezca, la revisión de `scripts/recorrido.js` y estas tablas.
-
-Un módulo sin stock va a `SIN_STOCK` con su id (`"pcm-300"`, `"pcm-900"`): el Pro-C que lo necesita queda con el cartel y el botón para consultar por WhatsApp.
+Un módulo sin stock va a `SIN_STOCK` con su id (`"pcm-300"`, `"pcm-900"`, `"pcm-1600"`): el Pro-C que lo necesita queda con el cartel y el botón para consultar por WhatsApp.
 
 El Rain Bird ESP-TM2 es de interior. El dato de cada modelo está en `LUGAR` (`src/productos.js`): `"interior"`, `"ambos"` o `null` si falta confirmarlo. Uno en `null` se ofrece para interior, nunca para exterior.
 
-Los datos salen de la base de datos técnicos de Lab (export de la tienda del 19/12/2026, entregada en el PR 22). Las fotos, los faltantes de stock, la alimentación del Pro-C y el uso interior o exterior del RC2 de 6 y 8 los confirmó Bruno el 26/12/2026 en el PR 24. El nombre, el enlace, la foto y los datos del Hunter Pro-HC son los de su ficha de la tienda, pasados por Grok el 27/12/2026; los 220 V los confirmó Bruno. Los datos de los Trebo y el uso exterior del Hunter X2 (IP44, según la ficha) y del Pro-HC (según Hunter) también los pasó Grok el 27/12/2026; que los ESP-TM2 son de interior lo aclaró Bruno. Que el Pro-C es de interior lo pasó Grok el 28/12/2026. El nombre, el enlace, la foto y el stock del PCM-300 y el PCM-900 son los de sus fichas de la tienda, leídas ese día. Lo que la ficha no trae, la página lo dice.
+Los datos salen de la base de datos técnicos de Lab (export de la tienda del 19/12/2026, entregada en el PR 22). Las fotos, los faltantes de stock, la alimentación del Pro-C y el uso interior o exterior del RC2 de 6 y 8 los confirmó Bruno el 26/12/2026 en el PR 24. El nombre, el enlace, la foto y los datos del Hunter Pro-HC son los de su ficha de la tienda, pasados por Grok el 27/12/2026; los 220 V los confirmó Bruno. Los datos de los Trebo y el uso exterior del Hunter X2 (IP44, según la ficha) y del Pro-HC (según Hunter) también los pasó Grok el 27/12/2026; que los ESP-TM2 son de interior lo aclaró Bruno. Que el Pro-C es de interior lo pasó Grok el 28/12/2026. El nombre, el enlace, la foto y el stock del PCM-300 y el PCM-900 son los de sus fichas de la tienda, leídas ese día. El nombre, el enlace, la foto y el stock del PCM-1600 son los de su ficha, leída el 28/12/2026. Lo que la ficha no trae, la página lo dice.
 
 ## Pendiente de confirmar
 

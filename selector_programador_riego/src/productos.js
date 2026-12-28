@@ -7,6 +7,7 @@
    Trebo (enlace, foto, zonas, alimentación e IP66) y uso exterior de X2, ESP-TM2 y Pro-HC: fichas de la tienda y Hunter,
    pasados por Grok el 27/12/2026. Bruno aclaró que los ESP-TM2 que vende Irrigar son de interior.
    Pro-C de interior: Grok, 28/12/2026. PCM-300 y PCM-900: nombre, enlace, foto y stock de sus fichas de la tienda, leídas el 28/12/2026.
+   PCM-1600: nombre, enlace, foto y stock de su ficha de la tienda, leída el 28/12/2026.
    Si la ficha no trae un dato, el texto lo dice: no se completa de memoria. */
 (function (raiz) {
   "use strict";
@@ -56,7 +57,8 @@
     "lnk2": "01-c110958e14b0dec4f417919848655070-480-0.webp",
     "wand": "01-7c1fb2abdf0e942adf17919848430601-480-0.webp",
     "pcm-300": "01-f11a8d5d18cb393d6517920704559176-480-0.webp",
-    "pcm-900": "01-dd89d3b4a606d10dd317919848338390-480-0.webp"
+    "pcm-900": "01-dd89d3b4a606d10dd317919848338390-480-0.webp",
+    "pcm-1600": "pcm1600_oficial-93e264b07fcd73449d17984859459214-480-0.webp"
   };
   // Sin stock al 26/12/2026. No se actualiza solo: agregá o sacá el id cuando cambie en la tienda. Vale también para los módulos («pcm-300»).
   const SIN_STOCK = ["rp-2-bt", "rp-kit-210", "rp-kit-213"];
@@ -75,17 +77,18 @@
   const PRODUCTOS = {};
 
   /* Módulos del Hunter Pro-C. Reglas de Hunter (hunterirrigation.com, «Pro-C - Installing Station Modules»): la base trae 4
-     zonas y 3 ranuras; el PCM-300 ocupa una; el PCM-900 y el PCM-1600 ocupan las dos de arriba y piden un PCM-300 en la primera.
-     Así se llega a 7, 10 o 13 zonas con PCM-300, a 16 con PCM-300 + PCM-900 y a 23, el máximo, con PCM-300 + PCM-1600.
-     Uno con publicado: false no se usa ni se muestra. Para sumar el PCM-1600 cuando esté en la tienda: completar nombre, slug y la foto
-     en FOTOS, y pasarlo a true. */
+     zonas y 3 ranuras; el PCM-300 ocupa una; el PCM-900 ocupa las dos de arriba y pide un PCM-300 en la primera.
+     El PCM-1600 suma 16 zonas, ocupa las dos ranuras de arriba y es compatible con Pro-C PC-400 (desde feb 2020), P2C-400 o HPC.
+     Así se llega a 7, 10 o 13 zonas con PCM-300, a 16 con PCM-300 + PCM-900, a 20 con PCM-1600 y a 23, el máximo, con PCM-300 + PCM-1600.
+     Uno con publicado: false no se usa ni se muestra. */
   const PRO_C_BASE = { zonas: 4, ranuras: 3, maximo: 23 };
   const MODULOS = {};
   [{ id: "pcm-300", modelo: "PCM-300", zonas: 3, ranuras: 1, pide: null, publicado: true,
     nombre: "Módulo de Expansión Hunter PCM-300 - 3 Estaciones para Pro-C", slug: "modulo-expansion-3-zonas-hunter-pcm-900-pro-c-401-e" },
   { id: "pcm-900", modelo: "PCM-900", zonas: 9, ranuras: 2, pide: "pcm-300", publicado: true,
     nombre: "Módulo de Expansión Hunter PCM-900 - 9 Estaciones para Pro-C", slug: "modulo-expansion-9-zonas-hunter-pcm-900-pro-c-401e" },
-  { id: "pcm-1600", modelo: "PCM-1600", zonas: 16, ranuras: 2, pide: "pcm-300", publicado: false, nombre: null, slug: null }].forEach(function (m) {
+  { id: "pcm-1600", modelo: "PCM-1600", zonas: 16, ranuras: 2, pide: null, publicado: true,
+    nombre: "Módulo de Expansión Hunter PCM-1600 - 16 Estaciones para Pro-C", slug: "modulo-de-expansion-hunter-pcm-1600-16-estaciones-para-pro-c-jmmju" }].forEach(function (m) {
     MODULOS[m.id] = Object.assign({ url: m.slug ? TIENDA + m.slug + "/" : null, foto: FOTOS[m.id] ? CDN + FOTOS[m.id] : null, sinStock: SIN_STOCK.includes(m.id) }, m);
   });
 
@@ -376,10 +379,14 @@
       sinModulos: PRO_C_A_CONSULTAR,
       agotado: { modelos: ["hu-proc"], titulo: "Hoy no tenemos todo lo que necesitás", aviso: "El Hunter Pro-C con sus módulos va con tu riego, pero falta stock de alguna de las partes. Consultanos por WhatsApp cuándo vuelve antes de comprar el resto.",
         diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís 15 o 16 zonas." } },
-    "enterrado/17-a-23/clasico": { modelos: ["hu-proc"], diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís hasta 23 zonas, el máximo del equipo.",
+    "enterrado/17-a-20/clasico": { modelos: ["hu-proc"], diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con el que te mostramos acá cubrís 17 a 20 zonas.",
       sinModulos: PRO_C_A_CONSULTAR,
       agotado: { modelos: ["hu-proc"], titulo: "Hoy no tenemos todo lo que necesitás", aviso: "El Hunter Pro-C con sus módulos va con tu riego, pero falta stock de alguna de las partes. Consultanos por WhatsApp cuándo vuelve antes de comprar el resto.",
-        diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís hasta 23 zonas, el máximo del equipo." } },
+        diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con el que te mostramos acá cubrís 17 a 20 zonas." } },
+    "enterrado/21-a-23/clasico": { modelos: ["hu-proc"], diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís 21 a 23 zonas, el máximo del equipo.",
+      sinModulos: PRO_C_A_CONSULTAR,
+      agotado: { modelos: ["hu-proc"], titulo: "Hoy no tenemos todo lo que necesitás", aviso: "El Hunter Pro-C con sus módulos va con tu riego, pero falta stock de alguna de las partes. Consultanos por WhatsApp cuándo vuelve antes de comprar el resto.",
+        diferencia: "Trae 4 zonas y se amplía con módulos que se compran aparte. Con los que te mostramos acá cubrís 21 a 23 zonas, el máximo del equipo." } },
     "enterrado/4/wifi": { modelos: ["rb-rc2-4", "hu-x2w-4", "hu-prohc-6", "rp-hic801"], diferencia: CUATRO_WIFI + " y es de 8 zonas: te quedan libres para agregar sectores.",
       exterior: { modelos: ["rb-rc2-8", "hu-x2w-4", "hu-prohc-6"], diferencia: TRES_AFUERA + " y es de 6 estaciones. El RC2 es de 8: te quedan zonas libres para agregar sectores." } },
     "enterrado/6/wifi": { modelos: ["rb-rc2-6", "hu-x2w-6", "hu-prohc-6", "rp-hic801"], diferencia: CUATRO_WIFI + " y es de 8 zonas: te quedan libres para agregar sectores.",
@@ -391,7 +398,8 @@
     "enterrado/solo-13/wifi": CATORCE_WIFI,
     "enterrado/solo-14/wifi": CATORCE_WIFI,
     "enterrado/16/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 15 o 16 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Escribinos por WhatsApp. El mensaje ya está escrito." },
-    "enterrado/17-a-23/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 17 a 23 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Contanos cuántas tenés. El mensaje ya está escrito." },
+    "enterrado/17-a-20/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 17 a 20 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Contanos cuántas tenés. El mensaje ya está escrito." },
+    "enterrado/21-a-23/wifi": { modelos: [], titulo: "Tu riego necesita asesoramiento a medida", aviso: "Con 21 a 23 zonas y manejo desde el celular conviene ver tu caso antes de elegir. Contanos cuántas tenés. El mensaje ya está escrito." },
     "enterrado/24-o-mas": { modelos: [], titulo: "Tu riego necesita un proyecto a medida", aviso: "Para más de 23 zonas armamos el proyecto a medida: escribinos. El mensaje ya está escrito." }
   };
 
