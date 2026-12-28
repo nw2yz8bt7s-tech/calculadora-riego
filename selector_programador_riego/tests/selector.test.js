@@ -263,7 +263,7 @@ test("sin precios, promesas de stock ni garantías; con noindex, aclaración de 
   assert.doesNotMatch(datos + html, /\$ ?\d|precio|cuotas|en stock|garant[ií]a|oferta/i);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /No hacemos instalaciones/);
-  assert.equal(leer("logo_irrigar.svg"), leer("..", "assets", "brand", "logo_irrigar.svg"));
+  assert.equal(leer("logo_irrigar.svg"), leer("..", "logo_irrigar.svg"));
 });
 
 // La base de Lab no se sube al repo. Para tenerla: README de asistente_tienda, «Cargar la base de Lab».
