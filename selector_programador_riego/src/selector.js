@@ -18,12 +18,15 @@
       ayuda: "Una zona es un sector que riega en su propio horario. Por ejemplo, el césped y la huerta son dos.",
       opciones: [zona("1", "1 zona"), zona("2", "2 zonas"), zona("4", "3 o 4 zonas"), zona("mas", "Más de 4", "más de 4 zonas")]
     },
-    // «mas» era «Más de 14», que hoy son dos opciones. No reusar ese id: así un enlace viejo cae en esta pregunta y el cliente elige.
+    // Cada opción pide una sola combinación de módulos del Pro-C: por eso 7 y 8, 10 y 11, y 13 y 14 van separados.
+    // «8» era «7 u 8», «12» era «9 a 12», «14» era «13 o 14», «23» era «15 a 23» y «mas» era «Más de 14», que hoy son varias opciones.
+    // No reusar esos ids: así un enlace viejo cae en esta pregunta y el cliente elige.
     enterrado: {
       id: "zonas", nombre: "Zonas", titulo: "¿Cuántas zonas tiene tu riego?",
       ayuda: "Contá las electroválvulas: por lo general hay una por zona. Los fabricantes también las llaman estaciones.",
-      opciones: [zona("4", "1 a 4", "de 1 a 4 zonas"), zona("6", "5 o 6", "5 o 6 zonas"), zona("8", "7 u 8", "7 u 8 zonas"),
-        zona("12", "9 a 12", "de 9 a 12 zonas"), zona("14", "13 o 14", "13 o 14 zonas"), zona("23", "15 a 23", "de 15 a 23 zonas"), zona("24-o-mas", "24 o más", "24 o más zonas")]
+      opciones: [zona("4", "1 a 4", "de 1 a 4 zonas"), zona("6", "5 o 6", "5 o 6 zonas"), zona("solo-7", "7", "7 zonas"), zona("solo-8", "8", "8 zonas"),
+        zona("9-o-10", "9 o 10", "9 o 10 zonas"), zona("11-o-12", "11 o 12", "11 o 12 zonas"), zona("solo-13", "13", "13 zonas"), zona("solo-14", "14", "14 zonas"),
+        zona("16", "15 o 16", "15 o 16 zonas"), zona("17-a-23", "17 a 23", "de 17 a 23 zonas"), zona("24-o-mas", "24 o más", "24 o más zonas")]
     }
   };
   const CLASICO = { id: "clasico", icono: "equipo", texto: "En el equipo", detalle: "Programación clásica: cargás los horarios en el mismo programador.", corto: "En el equipo", mensaje: "con programación clásica en el equipo" };
@@ -47,7 +50,7 @@
   }
 
   // Finales que derivan a WhatsApp con cualquier respuesta: no hace falta seguir preguntando.
-  const DERIVAN = ["canilla/mas", "enterrado/24-o-mas", "enterrado/23/wifi"];
+  const DERIVAN = ["canilla/mas", "enterrado/24-o-mas", "enterrado/16/wifi", "enterrado/17-a-23/wifi"];
 
   // Pregunta que sigue después de esas respuestas, o null si ya alcanza para recomendar.
   function siguiente(ids) {
@@ -72,33 +75,76 @@
     return { respuestas: respuestas, ids: ids, clave: ids.join("/"), pregunta: siguiente(ids) };
   }
 
+  // Módulos que hay que sumarle al Pro-C para llegar a esas zonas, con las reglas de Hunter que están en productos.js. Solo usa los
+  // publicados y elige la combinación más chica que alcanza. Devuelve [] si alcanza con la base y null si no hay cómo llegar.
+  function modulosPara(zonas, datos) {
+    const base = datos.PRO_C_BASE, publicados = Object.values(datos.MODULOS).filter((m) => m.publicado);
+    let mejor = null;
+    (function probar(desde, lista, total, libres) {
+      if (total > base.maximo) return;
+      const completa = lista.every((x) => !x.modulo.pide || lista.some((y) => y.modulo.id === x.modulo.pide));
+      if (total >= zonas && completa && (!mejor || total < mejor.total)) mejor = { lista: lista, total: total };
+      for (let i = desde; i < publicados.length; i++) {
+        const m = publicados[i];
+        for (let n = 1; n * m.ranuras <= libres; n++) probar(i + 1, lista.concat({ modulo: m, cantidad: n }), total + n * m.zonas, libres - n * m.ranuras);
+      }
+    })(0, [], base.zonas, base.ranuras);
+    return mejor && mejor.lista;
+  }
+
+  // El Pro-C con los módulos que pide esa cantidad de zonas. Si falta alguno, el conjunto figura sin stock.
+  function conModulos(p, lista) {
+    if (!lista || !lista.length) return p;
+    const partes = lista.map((x) => x.cantidad + " × " + x.modulo.modelo), total = lista.reduce((n, x) => n + x.cantidad * x.modulo.zonas, p.zonas);
+    const faltan = lista.filter((x) => x.modulo.sinStock).map((x) => x.modulo.modelo);
+    const pide = lista.find((x) => x.modulo.pide), varios = lista.length > 1 || lista[0].cantidad > 1;
+    return Object.assign({}, p, {
+      modelo: ["Pro-C"].concat(partes).join(" + "), modulos: lista, faltan: faltan, baseSinStock: p.sinStock, sinStock: p.sinStock || faltan.length > 0,
+      sirve: "Para llegar a " + total + " zonas con un equipo que se amplía: el programador y " + (varios ? "los módulos" : "el módulo") + " se compran por separado.",
+      zonasTexto: "Hasta " + total + ": " + [p.zonas + " del programador"].concat(lista.map((x) => x.cantidad * x.modulo.zonas + (x.cantidad > 1 ? " de los " : " del ") + x.modulo.modelo)).join(" + "),
+      ojo: "Es para interior." + (pide ? " El " + pide.modulo.modelo + " solo funciona junto con un " + pide.modulo.pide.toUpperCase() + ": por eso necesitás los dos." : "")
+    });
+  }
+
   function recomendar(clave, datos) {
     const partes = clave.split("/"), afuera = partes[3] === "exterior";
     // Afuera solo va lo que tiene uso exterior confirmado, aunque una regla liste otra cosa.
-    const buscar = (x) => x.modelos.map((id) => datos.PRODUCTOS[id]).filter((p) => !afuera || p.lugar === "ambos");
+    // El id de las zonas termina en la cantidad máxima de esa opción («6», «solo-8», «17-a-23»).
+    const zonas = partes[0] === "enterrado" && /\d+$/.test(partes[1]) ? Number(partes[1].match(/\d+$/)[0]) : 0;
+    const modulos = zonas ? modulosPara(zonas, datos) : null;
+    // Si los módulos publicados no alcanzan, el Pro-C no se muestra como base de 4: o se consulta, o quedan los otros equipos.
+    const alcanza = (p) => !p.ampliable || modulos !== null;
+    const buscar = (x, consulta) => x.modelos.map((id) => datos.PRODUCTOS[id]).filter((p) => (!afuera || p.lugar === "ambos") && (consulta || alcanza(p)))
+      .map((p) => (p.ampliable && modulos !== null ? conModulos(p, modulos) : p));
     let r = datos.RESULTADOS[partes.slice(0, 3).join("/")];
     if (afuera) r = r.exterior || datos.SIN_EXTERIOR;
-    if (r.agotado && buscar(r).every((p) => p.sinStock)) r = r.agotado;
+    const faltanModulos = zonas > 0 && modulos === null;
+    const aConsultar = !!r.sinModulos && faltanModulos && !buscar(r, false).length;
+    if (aConsultar) r = r.sinModulos;
+    else if (faltanModulos && r.diferenciaSinProC) r = Object.assign({}, r, { diferencia: r.diferenciaSinProC });
+    if (r.agotado && buscar(r, aConsultar).every((p) => p.sinStock)) r = r.agotado;
     // Lo que está sin stock va al final.
-    return Object.assign({}, r, { productos: buscar(r).sort((a, b) => a.sinStock - b.sinStock) });
+    return Object.assign({}, r, { productos: buscar(r, aConsultar).map((p) => (aConsultar ? Object.assign({}, p, { aConsultar: true }) : p)).sort((a, b) => a.sinStock - b.sinStock) });
   }
 
   // interes: el producto de la tarjeta que tocó, si tocó una.
   function mensaje(estado, productos, interes) {
+    // Del Pro-C con módulos aclara qué falta, porque lo demás puede estar.
+    const falta = (p) => (p.faltan && p.faltan.length && !p.baseSinStock ? "sin stock de " + p.faltan.join(" y ") : "sin stock");
     const lineas = ["Hola Irrigar, usé el selector de programadores de riego. Mis respuestas:"];
     estado.respuestas.forEach((r) => lineas.push("- " + r.pregunta.nombre + ": " + r.opcion.mensaje));
     if (productos.length) {
       lineas.push("", "Me sugirió:");
-      productos.forEach((p) => lineas.push("- " + p.marca + " " + p.modelo + (p.sinStock ? " (sin stock)" : "")));
+      productos.forEach((p) => lineas.push("- " + p.marca + " " + p.modelo + (p.sinStock ? " (" + falta(p) + ")" : "")));
     }
-    lineas.push("", interes ? "Me interesa el " + interes.marca + " " + interes.modelo + (interes.sinStock ? ", que figura sin stock. ¿Saben cuándo vuelve?" : ". ¿Me confirman si es el indicado?")
+    lineas.push("", interes ? "Me interesa el " + interes.marca + " " + interes.modelo + (interes.sinStock ? ", que figura " + falta(interes) + ". ¿Saben cuándo vuelve?" : ". ¿Me confirman si es el indicado?")
       : productos.length > 1 ? "¿Me ayudan a elegir?" : productos.length ? "¿Me confirman si es el indicado?" : "¿Qué me recomiendan?");
     return lineas.join("\n");
   }
 
   function enlace(numero, texto) { return "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto); }
 
-  const api = { leer: leer, siguiente: siguiente, recomendar: recomendar, mensaje: mensaje, enlace: enlace };
+  const api = { leer: leer, siguiente: siguiente, recomendar: recomendar, modulosPara: modulosPara, mensaje: mensaje, enlace: enlace };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Selector = api;
 })(this);

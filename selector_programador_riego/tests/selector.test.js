@@ -30,29 +30,44 @@ const ESPERADO = {
   "canilla/4/wifi": [],
   "canilla/mas": [],
   "enterrado/4/clasico/interior": ["Hunter X-Core de 4 estaciones", "Rain Bird ESP-TM2 de 4 estaciones", "Hunter X2 de 4 estaciones", "Hunter Pro-HC de 6 estaciones", "Hunter Pro-C ampliable"],
-  "enterrado/6/clasico/interior": ["Hunter X-Core de 6 estaciones", "Rain Bird ESP-TM2 de 6 estaciones", "Hunter X2 de 6 estaciones", "Hunter Pro-HC de 6 estaciones", "Hunter Pro-C ampliable"],
-  "enterrado/8/clasico/interior": ["Hunter X-Core de 8 estaciones", "Rain Bird ESP-TM2 de 8 estaciones", "Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/12/clasico/interior": ["Rain Bird ESP-TM2 de 12 estaciones", "Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/14/clasico/interior": ["Hunter X2 de 14 estaciones"],
-  "enterrado/23/clasico/interior": ["Hunter Pro-C ampliable"],
+  "enterrado/6/clasico/interior": ["Hunter X-Core de 6 estaciones", "Rain Bird ESP-TM2 de 6 estaciones", "Hunter X2 de 6 estaciones", "Hunter Pro-HC de 6 estaciones", "Hunter Pro-C + 1 × PCM-300"],
+  "enterrado/solo-7/clasico/interior": ["Hunter X-Core de 8 estaciones", "Rain Bird ESP-TM2 de 8 estaciones", "Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones", "Hunter Pro-C + 1 × PCM-300"],
+  "enterrado/solo-8/clasico/interior": ["Hunter X-Core de 8 estaciones", "Rain Bird ESP-TM2 de 8 estaciones", "Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones", "Hunter Pro-C + 2 × PCM-300"],
+  "enterrado/9-o-10/clasico/interior": ["Rain Bird ESP-TM2 de 12 estaciones", "Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones", "Hunter Pro-C + 2 × PCM-300"],
+  "enterrado/11-o-12/clasico/interior": ["Rain Bird ESP-TM2 de 12 estaciones", "Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones", "Hunter Pro-C + 3 × PCM-300"],
+  "enterrado/solo-13/clasico/interior": ["Hunter X2 de 14 estaciones", "Hunter Pro-C + 3 × PCM-300"],
+  "enterrado/solo-14/clasico/interior": ["Hunter X2 de 14 estaciones", "Hunter Pro-C + 1 × PCM-300 + 1 × PCM-900"],
+  "enterrado/16/clasico/interior": ["Hunter Pro-C + 1 × PCM-300 + 1 × PCM-900"],
+  "enterrado/17-a-23/clasico/interior": ["Hunter Pro-C ampliable"],
   "enterrado/4/wifi/interior": ["Rain Bird RC2 de 4 estaciones", "Hunter X2 de 4 estaciones + WAND", "Hunter Pro-HC de 6 estaciones", "RainPoint HIC801W de 8 zonas"],
   "enterrado/6/wifi/interior": ["Rain Bird RC2 de 6 estaciones", "Hunter X2 de 6 estaciones + WAND", "Hunter Pro-HC de 6 estaciones", "RainPoint HIC801W de 8 zonas"],
-  "enterrado/8/wifi/interior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones", "RainPoint HIC801W de 8 zonas"],
-  "enterrado/12/wifi/interior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/14/wifi/interior": ["Hunter X2 de 14 estaciones + WAND"],
-  "enterrado/23/wifi": [],
+  "enterrado/solo-7/wifi/interior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones", "RainPoint HIC801W de 8 zonas"],
+  "enterrado/solo-8/wifi/interior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones", "RainPoint HIC801W de 8 zonas"],
+  "enterrado/9-o-10/wifi/interior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/11-o-12/wifi/interior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/solo-13/wifi/interior": ["Hunter X2 de 14 estaciones + WAND"],
+  "enterrado/solo-14/wifi/interior": ["Hunter X2 de 14 estaciones + WAND"],
+  "enterrado/16/wifi": [],
+  "enterrado/17-a-23/wifi": [],
   "enterrado/24-o-mas": [],
   "enterrado/4/clasico/exterior": ["Hunter X2 de 4 estaciones", "Hunter Pro-HC de 6 estaciones"],
   "enterrado/6/clasico/exterior": ["Hunter X2 de 6 estaciones", "Hunter Pro-HC de 6 estaciones"],
-  "enterrado/8/clasico/exterior": ["Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/12/clasico/exterior": ["Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/14/clasico/exterior": ["Hunter X2 de 14 estaciones"],
-  "enterrado/23/clasico/exterior": [],
+  "enterrado/solo-7/clasico/exterior": ["Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/solo-8/clasico/exterior": ["Hunter X2 de 8 estaciones", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/9-o-10/clasico/exterior": ["Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/11-o-12/clasico/exterior": ["Hunter X2 de 14 estaciones", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/solo-13/clasico/exterior": ["Hunter X2 de 14 estaciones"],
+  "enterrado/solo-14/clasico/exterior": ["Hunter X2 de 14 estaciones"],
+  "enterrado/16/clasico/exterior": [],
+  "enterrado/17-a-23/clasico/exterior": [],
   "enterrado/4/wifi/exterior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 4 estaciones + WAND", "Hunter Pro-HC de 6 estaciones"],
   "enterrado/6/wifi/exterior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 6 estaciones + WAND", "Hunter Pro-HC de 6 estaciones"],
-  "enterrado/8/wifi/exterior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/12/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
-  "enterrado/14/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND"],
+  "enterrado/solo-7/wifi/exterior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/solo-8/wifi/exterior": ["Rain Bird RC2 de 8 estaciones", "Hunter X2 de 8 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/9-o-10/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/11-o-12/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND", "Hunter Pro-HC de 12 estaciones"],
+  "enterrado/solo-13/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND"],
+  "enterrado/solo-14/wifi/exterior": ["Hunter X2 de 14 estaciones + WAND"],
 };
 
 test("se recorren todas las combinaciones y no sobra ninguna regla", () => {
@@ -69,7 +84,8 @@ test("cada modelo sirve para el riego, las zonas y el manejo que se pidieron", (
     const [riego, zonas, manejo] = clave.split("/"), r = S.recomendar(clave, P);
     for (const p of r.productos) {
       assert.equal(p.tipo, riego === "canilla" ? "canilla" : "pared", clave);
-      if (!/mas$/.test(zonas)) assert.ok((p.zonasMax || p.zonas) >= Number(zonas), clave + " " + p.modelo);
+      const total = p.zonas + (p.modulos || []).reduce((n, x) => n + x.cantidad * x.modulo.zonas, 0);
+      if (!/mas$/.test(zonas) && !p.aConsultar) assert.ok(total >= Number(zonas.match(/\d+$/)[0]), clave + " " + p.modelo);
       if (manejo === "clasico") assert.match(p.manejo, /^En el equipo/, clave);
       else if (manejo === "wifi") assert.equal(p.wifi, true, clave + " " + p.modelo);
       else assert.match(p.manejo, /desde el celular por Bluetooth/i, clave + " " + p.modelo);
@@ -118,7 +134,7 @@ test("Pro-C y RC2 llevan los datos que confirmó Bruno", () => {
 
 test("Pro-HC: el de 6 en 1 a 6 zonas y el de 12 en 7 a 12, con los datos de su ficha", () => {
   assert.deepEqual(donde("hu-prohc-6"), lugares("enterrado/4/clasico", "enterrado/4/wifi", "enterrado/6/clasico", "enterrado/6/wifi"));
-  assert.deepEqual(donde("hu-prohc-12"), lugares("enterrado/12/clasico", "enterrado/12/wifi", "enterrado/8/clasico", "enterrado/8/wifi"));
+  assert.deepEqual(donde("hu-prohc-12"), lugares(...["solo-7", "solo-8", "9-o-10", "11-o-12"].flatMap((z) => ["enterrado/" + z + "/clasico", "enterrado/" + z + "/wifi"])));
   const ficha = (id) => { const p = P.PRODUCTOS[id]; return [p.nombre, p.url, p.foto, p.alimentacion]; };
   assert.deepEqual(ficha("hu-prohc-6"), ["Programador de Riego Wi-Fi Hunter Pro-HC PHC-601 - 6 Estaciones",
     "https://irrigar.com.ar/productos/programador-riego-automatico-wi-fi-hunter-pro-hc-6-est/",
@@ -147,19 +163,19 @@ test("Trebo: cada uno aparece en canilla con sus zonas y los datos de su ficha",
 
 // Escrito aparte de src/productos.js. Los que no están acá no tienen el dato y no se ofrecen para afuera.
 const LUGARES = { "hu-xcore-4": "interior", "hu-xcore-6": "interior", "hu-xcore-8": "interior", "rb-rc2-4": "interior", "rb-rc2-6": "interior",
-  "rb-rc2-8": "ambos", "rp-hic801": "interior",
+  "rb-rc2-8": "ambos", "rp-hic801": "interior", "hu-proc": "interior",
   "rb-tm2-4": "interior", "rb-tm2-6": "interior", "rb-tm2-8": "interior", "rb-tm2-12": "interior",
   "hu-x2-4": "ambos", "hu-x2-6": "ambos", "hu-x2-8": "ambos", "hu-x2-14": "ambos",
   "hu-x2w-4": "ambos", "hu-x2w-6": "ambos", "hu-x2w-8": "ambos", "hu-x2w-14": "ambos", "hu-prohc-6": "ambos", "hu-prohc-12": "ambos" };
 test("exterior: solo aparecen los de uso exterior confirmado, en todas las zonas y manejos", () => {
   for (const p of Object.values(P.PRODUCTOS)) assert.equal(p.lugar, LUGARES[p.id] || null, p.id);
   const afuera = FINALES.filter((c) => c.endsWith("/exterior"));
-  assert.equal(afuera.length, 11);
+  assert.equal(afuera.length, 18);
   for (const c of afuera) {
     const r = S.recomendar(c, P);
     assert.ok(r.productos.every((p) => LUGARES[p.id] === "ambos"), c);
-    // Solo queda sin modelos el caso de 15 a 23 zonas: el Pro-C no tiene confirmado el uso exterior.
-    assert.equal(r.productos.length === 0, c === "enterrado/23/clasico/exterior", c);
+    // Solo quedan sin modelos los casos de 15 a 23 zonas: el Pro-C es de interior.
+    assert.equal(r.productos.length === 0, /^enterrado\/(16|17-a-23)\//.test(c), c);
     if (!r.productos.length) assert.match(r.aviso, /[Ee]scribinos/, c);
   }
   // Aunque una regla liste por error uno de interior, el filtro lo saca.
@@ -167,26 +183,114 @@ test("exterior: solo aparecen los de uso exterior confirmado, en todas las zonas
   assert.deepEqual(S.recomendar("enterrado/6/wifi/exterior", { ...P, RESULTADOS }).productos.map((p) => p.id), ["rb-rc2-8"]);
 });
 
-test("Pro-C: aparece de 1 a 6 zonas y de 15 a 23, con 230 V", () => {
-  assert.deepEqual(donde("hu-proc"), ["enterrado/4/clasico/interior", "enterrado/23/clasico/interior", "enterrado/6/clasico/interior"].sort());
+test("Pro-C: aparece de 1 a 23 zonas, solo en el equipo y en interior, con 230 V", () => {
+  assert.deepEqual(donde("hu-proc"), ["4", "6", "solo-7", "solo-8", "9-o-10", "11-o-12", "solo-13", "solo-14", "16", "17-a-23"].map((z) => "enterrado/" + z + "/clasico/interior").sort());
   assert.match(P.PRODUCTOS["hu-proc"].alimentacion, /^230 VAC/);
 });
 
-// Qué opciones de riego enterrado incluyen esa cantidad, leyendo el texto que ve el cliente («1 a 4», «5 o 6», «24 o más»).
+// Módulos del Pro-C. Lo esperado sale de la guía de Hunter, escrito aparte de src/productos.js.
+const armado = (zonas, datos = P) => { const l = S.modulosPara(zonas, datos); return l && l.map((x) => x.cantidad + " × " + x.modulo.modelo).join(" + "); };
+const conCambio = (id, cambio) => ({ ...P, MODULOS: { ...P.MODULOS, [id]: { ...P.MODULOS[id], ...cambio } } });
+const CON_1600 = conCambio("pcm-1600", { publicado: true, nombre: "Zeta", url: "https://irrigar.com.ar/productos/zeta/", foto: P.MODULOS["pcm-900"].foto });
+test("Pro-C: la combinación de módulos para cada cantidad de zonas", () => {
+  const hasta = (n) => (n <= 4 ? "" : n <= 7 ? "1 × PCM-300" : n <= 10 ? "2 × PCM-300" : n <= 13 ? "3 × PCM-300" : n <= 16 ? "1 × PCM-300 + 1 × PCM-900" : null);
+  for (let n = 1; n <= 30; n++) {
+    assert.equal(armado(n), hasta(n), n + " zonas");
+    assert.equal(armado(n, CON_1600), n > 16 && n <= 23 ? "1 × PCM-300 + 1 × PCM-1600" : hasta(n), n + " zonas, con el PCM-1600 publicado");
+  }
+});
+
+test("Pro-C: para cada cantidad de 1 a 16 zonas, la tarjeta muestra los módulos justos y nunca el PCM-900 solo", () => {
+  const justos = (n) => (n <= 4 ? [] : n <= 7 ? ["1 × PCM-300"] : n <= 10 ? ["2 × PCM-300"] : n <= 13 ? ["3 × PCM-300"] : ["1 × PCM-300", "1 × PCM-900"]);
+  for (let n = 1; n <= 16; n++) {
+    const r = S.recomendar("enterrado/" + opcionesPara(n)[0] + "/clasico/interior", P), p = r.productos.find((x) => x.id === "hu-proc");
+    assert.deepEqual((p.modulos || []).map((x) => x.cantidad + " × " + x.modulo.modelo), justos(n), n + " zonas");
+    // El texto de la explicación dice la misma cantidad que la tarjeta.
+    const dice = r.diferencia.match(/necesita (uno|dos|tres)/), cantidad = (p.modulos || []).reduce((t, x) => t + x.cantidad, 0);
+    if (n >= 5 && n <= 14) assert.equal({ uno: 1, dos: 2, tres: 3 }[dice && dice[1]], cantidad, n + " zonas: " + r.diferencia);
+  }
+});
+
+test("Pro-C: los módulos llevan el enlace y la foto de su ficha", () => {
+  const { productos: [p] } = S.recomendar("enterrado/16/clasico/interior", P), cdn = "https://acdn-us.mitiendanube.com/stores/001/349/173/products/01-";
+  assert.deepEqual(p.modulos.map((x) => [x.modulo.url, x.modulo.foto]), [
+    ["https://irrigar.com.ar/productos/modulo-expansion-3-zonas-hunter-pcm-900-pro-c-401-e/", cdn + "f11a8d5d18cb393d6517920704559176-480-0.webp"],
+    ["https://irrigar.com.ar/productos/modulo-expansion-9-zonas-hunter-pcm-900-pro-c-401e/", cdn + "dd89d3b4a606d10dd317919848338390-480-0.webp"]]);
+  assert.equal(p.zonasTexto, "Hasta 16: 4 del programador + 3 del PCM-300 + 9 del PCM-900");
+  assert.match(p.ojo, /Es para interior.*El PCM-900 solo funciona junto con un PCM-300/);
+});
+
+test("PCM-1600: mientras no esté publicado no aparece en ninguna respuesta y de 17 a 23 zonas deriva a WhatsApp", () => {
+  assert.equal(P.MODULOS["pcm-1600"].publicado, false);
+  for (const clave of FINALES) {
+    const r = S.recomendar(clave, P);
+    assert.doesNotMatch(JSON.stringify(r.productos) + r.titulo + r.aviso + r.diferencia + S.mensaje(S.leer("#" + clave), r.productos), /1600|16 estaciones|de 16\b/, clave);
+  }
+  const r = S.recomendar("enterrado/17-a-23/clasico/interior", P);
+  assert.match(r.aviso, /WhatsApp antes de comprarlo/);
+  assert.equal(r.productos[0].aConsultar, true);
+});
+
+test("PCM-1600: al publicarlo, de 17 a 23 zonas se recomienda con sus módulos y no cambia nada más", () => {
+  const nombres = (c, datos) => S.recomendar(c, datos).productos.map((p) => p.modelo);
+  const r = S.recomendar("enterrado/17-a-23/clasico/interior", CON_1600);
+  assert.deepEqual([r.productos[0].modelo, r.aviso, r.productos[0].aConsultar], ["Pro-C + 1 × PCM-300 + 1 × PCM-1600", undefined, undefined]);
+  for (const c of FINALES.filter((x) => x !== "enterrado/17-a-23/clasico/interior")) assert.deepEqual(nombres(c, CON_1600), nombres(c, P), c);
+  for (const m of Object.values(P.MODULOS).filter((x) => x.publicado)) assert.ok(m.nombre && m.url && m.foto, m.id + " publicado sin ficha completa");
+});
+
+test("Pro-C: si el PCM-900 no está publicado, 14 zonas no muestra la base de 4 y 15 o 16 deriva a WhatsApp", () => {
+  const datos = conCambio("pcm-900", { publicado: false });
+  assert.equal(S.modulosPara(14, datos), null);
+  const r14 = S.recomendar("enterrado/solo-14/clasico/interior", datos);
+  assert.deepEqual(r14.productos.map((p) => p.id), ["hu-x2-14"]);
+  assert.ok(r14.productos.every((p) => p.zonas >= 14 && !p.aConsultar));
+  assert.doesNotMatch(r14.diferencia, /Pro-C|PCM-900|trae 4 zonas/i);
+  const r16 = S.recomendar("enterrado/16/clasico/interior", datos);
+  assert.equal(r16.productos[0].id, "hu-proc");
+  assert.equal(r16.productos[0].aConsultar, true);
+  assert.equal(r16.productos[0].modulos, undefined);
+  assert.match(r16.aviso, /WhatsApp antes de comprarlo/);
+  assert.doesNotMatch(r16.productos[0].modelo, /PCM-900/);
+  // Con el catálogo publicado, 14 sigue mostrando el Pro-C con PCM-300 y PCM-900.
+  assert.deepEqual(S.recomendar("enterrado/solo-14/clasico/interior", P).productos.map((p) => p.modelo),
+    ["X2 de 14 estaciones", "Pro-C + 1 × PCM-300 + 1 × PCM-900"]);
+});
+
+test("Pro-C: si un módulo no tiene stock, lo avisa y deriva a WhatsApp", () => {
+  const datos = conCambio("pcm-900", { sinStock: true }), clave = "enterrado/16/clasico/interior", r = S.recomendar(clave, datos), [p] = r.productos;
+  assert.equal(p.sinStock, true);
+  assert.match(r.aviso, /WhatsApp/);
+  const texto = S.mensaje(S.leer("#" + clave), r.productos, p);
+  assert.match(texto, /PCM-900 \(sin stock de PCM-900\)/);
+  assert.match(texto, /que figura sin stock de PCM-900\. ¿Saben cuándo vuelve\?$/);
+  // En 5 o 6 zonas hay otros modelos: el Pro-C queda al final. Sin módulos, de 1 a 4, no cambia.
+  const sin300 = conCambio("pcm-300", { sinStock: true });
+  assert.deepEqual(S.recomendar("enterrado/6/clasico/interior", sin300).productos.map((x) => x.sinStock), [false, false, false, false, true]);
+  assert.ok(S.recomendar("enterrado/4/clasico/interior", sin300).productos.every((x) => !x.sinStock));
+  // Si falta el programador, no se le echa la culpa al módulo.
+  const sinBase = { ...datos, PRODUCTOS: { ...P.PRODUCTOS, "hu-proc": { ...P.PRODUCTOS["hu-proc"], sinStock: true } } };
+  const s = S.recomendar(clave, sinBase);
+  assert.match(S.mensaje(S.leer("#" + clave), s.productos), /PCM-900 \(sin stock\)/);
+  assert.match(s.aviso, /WhatsApp/);
+});
+
+// Qué opciones de riego enterrado incluyen esa cantidad, leyendo el texto que ve el cliente («1 a 4», «7», «24 o más»).
 const opcionesPara = (n) => S.siguiente(["enterrado"]).opciones.filter((o) => {
-  const [desde, hasta = Infinity] = o.texto.match(/\d+/g).map(Number);
+  const [desde, hasta = /más/.test(o.texto) ? Infinity : desde] = o.texto.match(/\d+/g).map(Number);
   return n >= desde && n <= hasta;
 }).map((o) => o.id);
 const finalesPara = (n) => FINALES.filter((c) => c.startsWith("enterrado/" + opcionesPara(n)[0] + "/") || c === "enterrado/" + opcionesPara(n)[0]);
 
 test("zonas de riego enterrado: cada cantidad entra en una sola opción", () => {
   for (let n = 1; n <= 60; n++) assert.equal(opcionesPara(n).length, 1, n + " zonas");
-  assert.deepEqual([14, 15, 23, 24].map((n) => opcionesPara(n)[0]), ["14", "23", "23", "24-o-mas"]);
+  assert.deepEqual(S.siguiente(["enterrado"]).opciones.map((o) => o.texto), ["1 a 4", "5 o 6", "7", "8", "9 o 10", "11 o 12", "13", "14", "15 o 16", "17 a 23", "24 o más"]);
+  assert.deepEqual([7, 8, 10, 11, 13, 14, 15, 16, 17, 23, 24].map((n) => opcionesPara(n)[0]), ["solo-7", "solo-8", "9-o-10", "11-o-12", "solo-13", "solo-14", "16", "16", "17-a-23", "17-a-23", "24-o-mas"]);
 });
 
-test("bordes: 14 zonas lleva al X2; 15 y 23, al Pro-C con módulos; 24 o más, a ningún equipo", () => {
+test("bordes: 14 zonas lleva al X2 y al Pro-C; 15 y 23, al Pro-C con módulos; 24 o más, a ningún equipo", () => {
   const ids = (n) => [...new Set(finalesPara(n).flatMap((c) => S.recomendar(c, P).productos.map((p) => p.id)))].sort();
-  assert.deepEqual([14, 15, 23, 24, 40].map(ids), [["hu-x2-14", "hu-x2w-14"], ["hu-proc"], ["hu-proc"], [], []]);
+  assert.deepEqual([14, 15, 23, 24, 40].map(ids), [["hu-proc", "hu-x2-14", "hu-x2w-14"], ["hu-proc"], ["hu-proc"], [], []]);
 });
 
 test("24 zonas o más: termina ahí y deriva a WhatsApp sin nombrar ningún equipo", () => {
@@ -202,12 +306,14 @@ test("24 zonas o más: termina ahí y deriva a WhatsApp sin nombrar ningún equi
   }
 });
 
-test("enlaces viejos de «Más de 14»: abren la pregunta de zonas, nunca el WhatsApp de 24 o más", () => {
-  for (const hash of ["#enterrado/mas", "#enterrado/mas/", "#enterrado/mas/clasico", "#enterrado/mas/wifi", "#enterrado/mas/clasico/interior", "#enterrado/mas/clasico/exterior", "#enterrado/mas/wifi/interior", "#enterrado/mas/wifi/exterior"]) {
+test("enlaces viejos de «Más de 14», «15 a 23», «7 u 8», «9 a 12» y «13 o 14»: abren la pregunta de zonas, nunca el WhatsApp de 24 o más", () => {
+  for (const hash of ["#enterrado/mas", "#enterrado/mas/", "#enterrado/mas/clasico", "#enterrado/mas/wifi", "#enterrado/mas/clasico/interior", "#enterrado/mas/clasico/exterior", "#enterrado/mas/wifi/interior", "#enterrado/mas/wifi/exterior",
+    "#enterrado/23", "#enterrado/23/clasico/interior", "#enterrado/23/clasico/exterior", "#enterrado/23/wifi",
+    ...["8", "12", "14"].flatMap((z) => ["", "/clasico", "/wifi", "/clasico/interior", "/clasico/exterior", "/wifi/interior", "/wifi/exterior"].map((x) => "#enterrado/" + z + x))]) {
     const estado = S.leer(hash);
     assert.equal(estado.clave, "enterrado", hash);
     assert.equal(estado.pregunta && estado.pregunta.id, "zonas", hash);
-    assert.deepEqual(estado.pregunta.opciones.slice(-2).map((o) => o.texto), ["15 a 23", "24 o más"], hash);
+    assert.deepEqual(estado.pregunta.opciones.slice(-3).map((o) => o.texto), ["15 o 16", "17 a 23", "24 o más"], hash);
   }
   assert.ok(!FINALES.some((c) => c.startsWith("enterrado/mas")));
   // En canilla, «mas» sigue siendo «Más de 4»: no cambió.
@@ -234,7 +340,7 @@ test("cada producto trae todo lo que muestra la tarjeta", () => {
 test("la dirección inválida se corta en la última respuesta buena", () => {
   for (const [hash, clave] of [["", ""], ["#", ""], ["#zeta", ""], ["#canilla/9/wifi", "canilla"], ["#canilla/2/zeta", "canilla/2"],
     ["#canilla/4/bluetooth", "canilla/4"], ["#enterrado/6/bluetooth", "enterrado/6"], ["#canilla/mas/wifi", "canilla/mas"],
-    ["#canilla/2/wifi/otra", "canilla/2/wifi"], ["#canilla/2/wifi/exterior", "canilla/2/wifi"], ["#enterrado/6/wifi/zeta", "enterrado/6/wifi"], ["#enterrado/23/wifi/exterior", "enterrado/23/wifi"], ["#enterrado/24-o-mas/clasico/interior", "enterrado/24-o-mas"], ["#constructor", ""], ["#canilla/__proto__", "canilla"]]) {
+    ["#canilla/2/wifi/otra", "canilla/2/wifi"], ["#canilla/2/wifi/exterior", "canilla/2/wifi"], ["#enterrado/6/wifi/zeta", "enterrado/6/wifi"], ["#enterrado/16/wifi/exterior", "enterrado/16/wifi"], ["#enterrado/24-o-mas/clasico/interior", "enterrado/24-o-mas"], ["#constructor", ""], ["#canilla/__proto__", "canilla"]]) {
     assert.equal(S.leer(hash).clave, clave, hash);
   }
 });
@@ -259,7 +365,7 @@ test("mensaje de WhatsApp: lleva las respuestas y los modelos en todas las combi
 });
 
 test("sin precios, promesas de stock ni garantías; sin noindex, con aclaración de instalación y logo idéntico", () => {
-  const html = leer("index.html"), datos = JSON.stringify([P.PRODUCTOS, P.RESULTADOS]);
+  const html = leer("index.html"), datos = JSON.stringify([P.PRODUCTOS, P.MODULOS, P.RESULTADOS]);
   assert.doesNotMatch(datos + html, /\$ ?\d|precio|cuotas|en stock|garant[ií]a|oferta/i);
   assert.doesNotMatch(html, /noindex/i);
   assert.match(html, /No hacemos instalaciones/);
