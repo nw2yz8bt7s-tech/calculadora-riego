@@ -18,15 +18,15 @@
       ayuda: "Una zona es un sector que riega en su propio horario. Por ejemplo, el césped y la huerta son dos.",
       opciones: [zona("1", "1 zona"), zona("2", "2 zonas"), zona("4", "3 o 4 zonas"), zona("mas", "Más de 4", "más de 4 zonas")]
     },
-    // Cada opción pide una sola combinación de módulos del Pro-C: por eso 7 y 8, 10 y 11, y 13 y 14 van separados.
-    // «8» era «7 u 8», «12» era «9 a 12», «14» era «13 o 14», «23» era «15 a 23» y «mas» era «Más de 14», que hoy son varias opciones.
+    // Cada opción pide una sola combinación de módulos del Pro-C: por eso 7 y 8, 10 y 11, 13 y 14, y 20 y 21 van separados.
+    // «8» era «7 u 8», «12» era «9 a 12», «14» era «13 o 14», «23» era «15 a 23», «17-a-23» era «17 a 23» y «mas» era «Más de 14».
     // No reusar esos ids: así un enlace viejo cae en esta pregunta y el cliente elige.
     enterrado: {
       id: "zonas", nombre: "Zonas", titulo: "¿Cuántas zonas tiene tu riego?",
       ayuda: "Contá las electroválvulas: por lo general hay una por zona. Los fabricantes también las llaman estaciones.",
       opciones: [zona("4", "1 a 4", "de 1 a 4 zonas"), zona("6", "5 o 6", "5 o 6 zonas"), zona("solo-7", "7", "7 zonas"), zona("solo-8", "8", "8 zonas"),
         zona("9-o-10", "9 o 10", "9 o 10 zonas"), zona("11-o-12", "11 o 12", "11 o 12 zonas"), zona("solo-13", "13", "13 zonas"), zona("solo-14", "14", "14 zonas"),
-        zona("16", "15 o 16", "15 o 16 zonas"), zona("17-a-23", "17 a 23", "de 17 a 23 zonas"), zona("24-o-mas", "24 o más", "24 o más zonas")]
+        zona("16", "15 o 16", "15 o 16 zonas"), zona("17-a-20", "17 a 20", "de 17 a 20 zonas"), zona("21-a-23", "21 a 23", "de 21 a 23 zonas"), zona("24-o-mas", "24 o más", "24 o más zonas")]
     }
   };
   const CLASICO = { id: "clasico", icono: "equipo", texto: "En el equipo", detalle: "Programación clásica: cargás los horarios en el mismo programador.", corto: "En el equipo", mensaje: "con programación clásica en el equipo" };
@@ -50,7 +50,7 @@
   }
 
   // Finales que derivan a WhatsApp con cualquier respuesta: no hace falta seguir preguntando.
-  const DERIVAN = ["canilla/mas", "enterrado/24-o-mas", "enterrado/16/wifi", "enterrado/17-a-23/wifi"];
+  const DERIVAN = ["canilla/mas", "enterrado/24-o-mas", "enterrado/16/wifi", "enterrado/17-a-20/wifi", "enterrado/21-a-23/wifi"];
 
   // Pregunta que sigue después de esas respuestas, o null si ya alcanza para recomendar.
   function siguiente(ids) {
@@ -98,18 +98,25 @@
     const partes = lista.map((x) => x.cantidad + " × " + x.modulo.modelo), total = lista.reduce((n, x) => n + x.cantidad * x.modulo.zonas, p.zonas);
     const faltan = lista.filter((x) => x.modulo.sinStock).map((x) => x.modulo.modelo);
     const pide = lista.find((x) => x.modulo.pide), varios = lista.length > 1 || lista[0].cantidad > 1;
+    const pcm1600 = lista.some((x) => x.modulo.id === "pcm-1600"), pcm300 = lista.some((x) => x.modulo.id === "pcm-300");
+    let ojo = "Es para interior.";
+    if (pide) ojo += " El " + pide.modulo.modelo + " solo funciona junto con un " + pide.modulo.pide.toUpperCase() + ": por eso necesitás los dos.";
+    if (pcm1600) {
+      ojo += " El PCM-1600 es compatible con Pro-C PC-400 fabricados desde febrero de 2020, P2C-400 o HPC.";
+      ojo += pcm300 ? " El PCM-300 va en la primera ranura y el PCM-1600, en las dos de arriba." : " El PCM-1600 ocupa las dos ranuras de expansión de arriba.";
+    }
     return Object.assign({}, p, {
       modelo: ["Pro-C"].concat(partes).join(" + "), modulos: lista, faltan: faltan, baseSinStock: p.sinStock, sinStock: p.sinStock || faltan.length > 0,
       sirve: "Para llegar a " + total + " zonas con un equipo que se amplía: el programador y " + (varios ? "los módulos" : "el módulo") + " se compran por separado.",
       zonasTexto: "Hasta " + total + ": " + [p.zonas + " del programador"].concat(lista.map((x) => x.cantidad * x.modulo.zonas + (x.cantidad > 1 ? " de los " : " del ") + x.modulo.modelo)).join(" + "),
-      ojo: "Es para interior." + (pide ? " El " + pide.modulo.modelo + " solo funciona junto con un " + pide.modulo.pide.toUpperCase() + ": por eso necesitás los dos." : "")
+      ojo: ojo
     });
   }
 
   function recomendar(clave, datos) {
     const partes = clave.split("/"), afuera = partes[3] === "exterior";
     // Afuera solo va lo que tiene uso exterior confirmado, aunque una regla liste otra cosa.
-    // El id de las zonas termina en la cantidad máxima de esa opción («6», «solo-8», «17-a-23»).
+    // El id de las zonas termina en la cantidad máxima de esa opción («6», «solo-8», «17-a-20», «21-a-23»).
     const zonas = partes[0] === "enterrado" && /\d+$/.test(partes[1]) ? Number(partes[1].match(/\d+$/)[0]) : 0;
     const modulos = zonas ? modulosPara(zonas, datos) : null;
     // Si los módulos publicados no alcanzan, el Pro-C no se muestra como base de 4: o se consulta, o quedan los otros equipos.
