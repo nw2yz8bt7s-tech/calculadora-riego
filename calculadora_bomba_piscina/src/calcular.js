@@ -50,7 +50,7 @@
   }
 
   function unir(lista) {
-    return lista.length < 2 ? lista.join("") : lista.slice(0, -1).join(", ") + " y " + lista[lista.length - 1];
+    return lista.length < 2 ? lista.join("") : lista.slice(0, -1).join(", ") + " o " + lista[lista.length - 1];
   }
 
   function mensaje(m, r) {
