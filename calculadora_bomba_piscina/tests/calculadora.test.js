@@ -77,11 +77,31 @@ test("pide confirmar metros solo por encima de 30 m o 4 m de profundidad", () =>
 });
 
 test("mensajes de WhatsApp", () => {
-  assert.equal(probar("8", "4", "1,4").texto, "Hola Irrigar, calculé mi pileta de 8 × 4 × 1,4 m (profundidad media): 44.800 litros. La calculadora me recomendó BAS 50 y BAE 50. ¿Me confirmás cuál me conviene?");
+  assert.equal(probar("8", "4", "1,4").texto, "Hola Irrigar, calculé mi pileta de 8 × 4 × 1,4 m (profundidad media): 44.800 litros. La calculadora me recomendó BAS 50 o BAE 50. ¿Me confirmás cuál me conviene?");
   assert.match(probar("10", "5", "1,5").texto, /me recomendó BAE 75\. ¿Me confirmás si me conviene\?$/);
-  assert.match(probar("10", "5", "2,6").texto, /BAT 100, BAE 100 y BAP 100\./);
+  assert.match(probar("10", "5", "2,6").texto, /BAT 100, BAE 100 o BAP 100\./);
   assert.equal(probar("12", "6", "2").texto, "Hola Irrigar, mi pileta mide 12 × 6 × 2 m (profundidad media), unos 144.000 litros. ¿Qué bomba me recomiendan?");
   assert.equal(new URL(K.enlace(WHATSAPP, "a & b ¿?")).searchParams.get("text"), "a & b ¿?");
+});
+
+test("si la pantalla muestra varias bombas, WhatsApp las nombra todas con «o»", () => {
+  assert.equal(probar("10", "3", "1").modelos, "BAS 50,BAE 50");
+  assert.equal(probar("10", "3", "1").texto, "Hola Irrigar, calculé mi pileta de 10 × 3 × 1 m (profundidad media): 30.000 litros. La calculadora me recomendó BAS 50 o BAE 50. ¿Me confirmás cuál me conviene?");
+  [["5", "3", "1", "15.000"], ["10", "5", "1", "50.000"]].forEach(([l, a, p, litros]) => {
+    const r = probar(l, a, p);
+    assert.equal(r.modelos, "BAS 50,BAE 50", litros);
+    assert.match(r.texto, /me recomendó BAS 50 o BAE 50\. ¿Me confirmás cuál me conviene\?$/, r.texto);
+    assert.ok(!r.texto.includes("BAS 50 y BAE 50"), r.texto);
+  });
+  // 50.400 L ya pasa el rango de 50.000: la pantalla y WhatsApp quedan en BAE 75 sola.
+  const pasado = probar("10", "5", "1,008");
+  assert.deepEqual([pasado.litros, pasado.modelos], [50400, "BAE 75"]);
+  assert.equal(pasado.texto, "Hola Irrigar, calculé mi pileta de 10 × 5 × 1,008 m (profundidad media): 50.400 litros. La calculadora me recomendó BAE 75. ¿Me confirmás si me conviene?");
+  // BAE 75 no se muestra junto a otra bomba. El otro grupo es el de 1 HP.
+  assert.equal(probar("10", "5", "1,5").modelos, "BAE 75");
+  const tres = probar("10", "5", "2");
+  assert.equal(tres.modelos, "BAT 100,BAE 100,BAP 100");
+  assert.match(tres.texto, /me recomendó BAT 100, BAE 100 o BAP 100\. ¿Me confirmás cuál me conviene\?$/, tres.texto);
 });
 
 test("los productos son solo bombas Vulcano y no llevan precio ni costo", () => {
