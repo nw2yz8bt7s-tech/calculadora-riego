@@ -24,7 +24,7 @@ function _(t) {
 function Z(t, e) {
     return t && t.variants.find(e) || null
 }
-const U = 2e5,
+const U = 15e4,
     $t = .1,
     wt = 3;
 
@@ -1535,7 +1535,7 @@ function he() {
     </div>
     <div class="ship">
       <div class="ship-top">
-        <span>${n.free?"Envío gratis":"Envío gratis desde $200.000"}</span>
+        <span>${n.free?"Envío gratis":"Envío gratis desde $150.000"}</span>
         <span>${n.free?"Incluido":`Faltan ${I(n.missing)}`}</span>
       </div>
       <div class="bar"><span style="width:${Math.round(n.progress*100)}%"></span></div>
